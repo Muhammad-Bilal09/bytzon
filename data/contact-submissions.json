@@ -1,0 +1,9 @@
+[
+  {
+    "id": 1,
+    "name": "John Doe",
+    "email": "john@example.com",
+    "message": "Interested in your services.",
+    "submittedAt": "2025-11-12T00:00:00.000Z"
+  }
+]

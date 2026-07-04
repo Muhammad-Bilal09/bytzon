@@ -1,0 +1,105 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+
+model Admin {
+  id        String    @id @map("_id") @default(auto()) @db.ObjectId
+  username  String   @unique
+  password  String
+  email     String   @unique
+  createdAt DateTime @default(now())
+}
+
+model Article {
+  id        String   @id @map("_id") @default(auto()) @db.ObjectId
+  time      String
+  slug      String?
+  heading   String
+  heading2  String
+  date      String
+  imgSrc    String
+  name      String
+  content   String
+  tags      String[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("articles")
+}
+
+model Job {
+  id          String   @id @map("_id") @default(auto()) @db.ObjectId
+  title       String
+  description String
+  positions   String
+  type        String
+  location    String
+  tags        String[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  applications JobApplication[] @relation("JobApplications")
+
+  @@map("jobs")
+}
+
+model JobApplication {
+  id          String   @id @map("_id") @default(auto()) @db.ObjectId
+  fullName    String
+  fatherName  String
+  gender      String
+  phone       String
+  email       String
+  position    String
+  resume      String
+  coverLetter String?
+  jobId       String?  @db.ObjectId
+  job         Job?     @relation("JobApplications", fields: [jobId], references: [id])
+  status      String   @default("pending") // pending, accepted, rejected
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("job_applications")
+}
+
+model Project {
+  id          String   @id @map("_id") @default(auto()) @db.ObjectId
+  title       String
+  summary     String
+  description String?
+  category    String
+  imageUrl    String
+  liveUrl     String?
+  tags        String[]
+  featured    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+
+model Contact {
+  id        String   @id @map("_id") @default(auto()) @db.ObjectId
+  name      String
+  email     String
+  phone     String?
+  company   String?
+  message   String
+  status    String   @default("new") 
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("contacts")
+}

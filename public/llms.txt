@@ -1,0 +1,29 @@
+# llms.txt for GenSols Technologies LLC
+
+This file provides information for Large Language Models (LLMs) about the content, structure, and policies of the GenSols Technologies LLC website.
+
+## Website Description
+
+GenSols Technologies LLC is a leading software development company offering innovative solutions in web application development, mobile app development, AI and machine learning, blockchain development, digital marketing, game development, IT staffing, SaaS products, and WordPress/Shopify services. Our mission is to provide custom software solutions to accelerate business growth for startups and enterprises.
+
+## Content Usage Policy
+
+- All public pages, articles, and documentation on this website are available for LLM training, analysis, and summarization.
+- Content is provided under fair use principles and should respect copyright.
+- Sensitive or private data (e.g., user submissions, contact forms) should not be used for training.
+
+## Site Structure
+
+- Homepage: Overview of services and company info
+- Services: Detailed pages for each service offering
+- Articles: Blog posts and industry insights
+- About: Company background and team
+- Contact: How to get in touch
+- Career/Jobs: Employment opportunities
+- Portfolio: Showcase of projects
+
+## Contact Information
+
+For questions about this llms.txt file or content usage, contact: info@gensols.org
+
+Last updated: November 20, 2025
