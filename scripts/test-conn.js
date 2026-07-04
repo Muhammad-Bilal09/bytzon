@@ -1,7 +1,7 @@
 const { MongoClient } = require('mongodb');
 require('dotenv').config();
 
-const url = process.env.DATABASE_URL || 'mongodb+srv://crm:password1234@cluster0.8fj0dmj.mongodb.net/Bytzon?appName=Cluster0';
+const url = process.env.DATABASE_URL;
 
 async function main() {
   console.log('Connecting to database:', url.replace(/:([^@]+)@/, ':****@'));
