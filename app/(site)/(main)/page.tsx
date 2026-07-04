@@ -35,6 +35,7 @@ export const metadata = buildMetadata({
   openGraphTitle: 'Bytzon: Engineering High-Impact Digital Products',
   openGraphDescription:
     'From AI integration to scalable web and mobile apps, Bytzon is your partner for digital innovation and growth.',
+  image: 'https://www.bytzon.com/images/logos/logo.png',
 });
 
 export default function Home() {
@@ -68,7 +69,7 @@ export default function Home() {
       {
         "@type": "ProfessionalService",
         "name": "Bytzon LLC",
-        "image": "https://www.bytzon.com/images/logos/bytzon_logo.png",
+        "image": "https://www.bytzon.com/images/logos/logo.png",
         "@id": "https://www.bytzon.com/#organization",
         "url": "https://www.bytzon.com",
         "telephone": "+1-406-2299588",

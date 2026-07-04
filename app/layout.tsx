@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     siteName: 'Bytzon',
     images: [
       {
-        url: 'https://bytzon.vercel.app/images/logos/bytzon_logo.png',
+        url: 'https://bytzon.vercel.app/images/logos/logo.png',
         width: 1200,
         height: 630,
         alt: 'Bytzon - Software Development & AI Company',
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
     title: 'Bytzon LLC - Software Development & AI Solutions',
     description: 'Bytzon provides innovative software development, web design, mobile apps, AI solutions, and technology consulting services for businesses.',
     creator: '@bytzon',
-    images: ['https://bytzon.vercel.app/images/logos/bytzon_logo.png'],
+    images: ['https://bytzon.vercel.app/images/logos/logo.png'],
   },
   alternates: {
     canonical: 'https://bytzon.vercel.app',
@@ -93,7 +93,7 @@ export default function RootLayout({
         "@id": "https://bytzon.vercel.app/#organization",
         "name": "Bytzon LLC",
         "url": "https://bytzon.vercel.app",
-        "logo": "https://bytzon.vercel.app/images/logos/bytzon_logo.png",
+        "logo": "https://bytzon.vercel.app/images/logos/logo.png",
         "description": "Bytzon provides innovative software development, web design, mobile apps, AI solutions, and technology consulting services for businesses.",
         "email": "contact@bytzon.com",
         "telephone": "+1-406-2299588",

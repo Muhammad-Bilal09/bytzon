@@ -39,7 +39,7 @@ export default function Contact() {
         "@type": "LocalBusiness",
         "@id": "https://bytzon.vercel.app/#localbusiness",
         "name": "Bytzon LLC",
-        "image": "https://bytzon.vercel.app/images/logos/bytzon_logo.png",
+        "image": "https://bytzon.vercel.app/images/logos/logo.png",
         "telephone": "+923001464412",
         "email": "contact@bytzon.vercel.app",
         "url": "https://bytzon.vercel.app/contact",

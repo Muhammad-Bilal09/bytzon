@@ -96,7 +96,7 @@ export default async function PortfolioPage() {
       "@type": "Organization",
       "name": "Bytzon LLC",
       "url": "https://www.bytzon.com",
-      "logo": "https://www.bytzon.com/images/logos/bytzon_logo.png"
+      "logo": "https://www.bytzon.com/images/logos/logo.png"
     }
   };
 

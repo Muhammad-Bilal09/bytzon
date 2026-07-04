@@ -141,12 +141,16 @@ const Sidebar = () => {
           <div className="flex items-center justify-between p-4 sm:p-6 border-b border-softpurple flex-shrink-0">
             <div className="flex items-center gap-2 sm:gap-3 min-w-0">
               <div className="flex items-center gap-2 group">
-                <div className="w-8 h-8 rounded-lg bg-white text-purple flex items-center justify-center font-extrabold text-sm shadow-sm">
-                  B
-                </div>
-                <span className="text-lg font-black tracking-tight text-white">
-                  Byt<span className="text-purple-300">zon</span>
-                  <span className="block text-[10px] text-purple-200 font-semibold tracking-wider uppercase -mt-0.5">Admin</span>
+                <Image
+                  src="/images/logos/bytzon_logo.png"
+                  alt="Bytzon Logo"
+                  width={100}
+                  height={50}
+                  unoptimized
+                  className="brightness-0 invert"
+                />
+                <span className="block text-[10px] text-purple-200 font-semibold tracking-wider uppercase bg-white/10 px-2 py-0.5 rounded-md ml-1">
+                  Admin
                 </span>
               </div>
             </div>

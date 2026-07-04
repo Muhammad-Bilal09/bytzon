@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import Image from 'next/image';
+
 
 export default function Login() {
   const [credentials, setCredentials] = useState({ username: '', password: '' });
@@ -46,7 +48,14 @@ export default function Login() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50">
       <div className="max-w-md w-full space-y-8">
-        <div>
+        <div className="flex flex-col items-center">
+          <Image
+            src="/images/logos/bytzon_logo.png"
+            alt="Bytzon Logo"
+            width={160}
+            height={80}
+            unoptimized
+          />
           <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
             Admin Login
           </h2>

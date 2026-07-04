@@ -9,12 +9,6 @@ const ServicesHero = ({ headingTag = 'h1' }: { headingTag?: 'h1' | 'h2' }) => {
             <div className="absolute bottom-1/4 left-0 w-80 h-80 bg-purple/5 rounded-full blur-3xl -z-10"></div>
 
             <div className='text-center'>
-                <div className='mb-4'>
-                    <span className='inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-softpurple/40 border border-purple/15 text-purple font-semibold text-xs tracking-wider uppercase'>
-                        <span className="w-2 h-2 rounded-full bg-purple"></span>
-                        At Bytzon - We Offer
-                    </span>
-                </div>
                 {headingTag === 'h1' ? (
                     <h1 className='text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 tracking-tight mb-6'>
                         Our Expert Services
@@ -31,8 +25,8 @@ const ServicesHero = ({ headingTag = 'h1' }: { headingTag?: 'h1' | 'h2' }) => {
                     {services.map((service) => {
                         const Icon = service.icon;
                         return (
-                            <Link 
-                                key={service.id} 
+                            <Link
+                                key={service.id}
                                 href={service.link}
                                 className='group relative block p-8 rounded-2xl bg-white border border-gray-150 shadow-md hover:shadow-xl hover:shadow-purple/5 hover:-translate-y-1.5 hover:border-purple/20 transition-all duration-300 overflow-hidden cursor-pointer'
                             >
@@ -58,4 +52,4 @@ const ServicesHero = ({ headingTag = 'h1' }: { headingTag?: 'h1' | 'h2' }) => {
     );
 };
 
-export default ServicesHero;
+export default ServicesHero;
