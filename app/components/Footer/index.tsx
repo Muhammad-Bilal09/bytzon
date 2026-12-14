@@ -1,10 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import facebook from "@/assets/tech_stack/facebook.svg";
-import linkdin from "@/assets/tech_stack/linkdin.svg";
-import instagram from "@/assets/tech_stack/instagram.svg";
-import freelancer from "@/assets/tech_stack/freelancer.svg";
-import SocialLink from "../atom/socialLinks";
 import { services } from "@/data/services";
 import { contactDetails } from "@/data/contact";
 
@@ -13,33 +8,6 @@ interface ProductType {
   section: string;
   link: Array<{ name: string; href: string }>;
 }
-
-const socialLinks = [
-  {
-    href: "https://www.facebook.com/profile.php?id=61560008387397",
-    src: facebook,
-    width: 12,
-    label: "Facebook",
-  },
-  {
-    href: "https://www.linkedin.com/company/bytzon",
-    src: linkdin,
-    width: 20,
-    label: "LinkedIn",
-  },
-  {
-    href: "https://www.instagram.com/bytzon.tech",
-    src: instagram,
-    width: 20,
-    label: "Instagram",
-  },
-  {
-    href: "https://www.freelancer.com/u/mrabdullahsaigal",
-    src: freelancer,
-    width: 20,
-    label: "Freelancer",
-  },
-];
 
 const products: ProductType[] = [
   {
@@ -92,17 +60,6 @@ const Footer = () => {
               Bytzon is a next-generation software development agency specializing in custom web applications, mobile app engineering, artificial intelligence, and scalable enterprise architectures.
             </p>
 
-            <div className="flex space-x-3">
-              {socialLinks.map((value, index) => (
-                <SocialLink
-                  key={value.href}
-                  href={value.href}
-                  src={value.src}
-                  width={value.width}
-                  label={value.label}
-                />
-              ))}
-            </div>
           </div>
 
           <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-12 gap-8 lg:gap-10">

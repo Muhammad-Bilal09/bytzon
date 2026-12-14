@@ -86,8 +86,8 @@ export default function NotFound() {
             >
               <div style={{ textAlign: "left" }}>
                 <p style={{ fontWeight: "500" }}>Email Us</p>
-                <a href="mailto:contact@bytzon.com" style={{ color: "#d1d5db" }}>
-                  contact@bytzon.com
+                <a href="mailto:contactbytzon@gmail.com" style={{ color: "#d1d5db" }}>
+                  contactbytzon@gmail.com
                 </a>
               </div>
             </div>
