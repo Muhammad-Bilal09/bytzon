@@ -105,7 +105,7 @@ const WordPressShopifyClient = () => {
             <SerivesHeroSection
                 title="Premier WordPress & Shopify Company"
                 description={<>
-                    GenSols Technologies is a premier
+                    Bytzon is a premier
                     <span className="text-darkpurple font-bold mr-1"> Web development company </span>. We specialize in engineering high-performance WordPress CMS solutions and high-converting Shopify stores. Whether you need an enterprise-grade content management system or a robust e-commerce platform, our elite developers build solutions that drive your business growth.
                 </>}
                 buttonText="Consult Our Experts"

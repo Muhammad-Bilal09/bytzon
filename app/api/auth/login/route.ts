@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import clientPromise from '@/lib/mongodb';
 import bcrypt from 'bcryptjs';
+import { createHash, randomBytes } from 'crypto';
 
 interface Admin {
   _id?: string;
@@ -30,9 +31,14 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Invalid credentials' }, { status: 401 });
     }
 
-    // Set session cookie
+    const sessionToken = randomBytes(32).toString('hex');
+    await collection.updateOne(
+      { _id: admin._id },
+      { $set: { sessionTokenHash: createHash('sha256').update(sessionToken).digest('hex') } },
+    );
+
     const cookieStore = cookies();
-    cookieStore.set('admin-session', admin._id!.toString(), {
+    cookieStore.set('admin-session', sessionToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'lax',
@@ -47,8 +53,17 @@ export async function POST(request: NextRequest) {
   }
 }
 
-export async function DELETE() {
+export async function DELETE(request: NextRequest) {
   try {
+    const sessionToken = request.cookies.get('admin-session')?.value;
+    if (sessionToken) {
+      const client = await clientPromise;
+      await client.db().collection('admins').updateOne(
+        { sessionTokenHash: createHash('sha256').update(sessionToken).digest('hex') },
+        { $unset: { sessionTokenHash: '' } },
+      );
+    }
+
     const response = NextResponse.json({ success: true });
 
     response.cookies.set({

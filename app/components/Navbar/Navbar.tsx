@@ -9,26 +9,7 @@ import {
   XMarkIcon,
 } from "@heroicons/react/24/outline";
 import { usePathname } from "next/navigation";
-
-const servicesDropdown = [
-  [
-    "AI-Machine Learning Solutions",
-    "Game Development",
-    "Wordpress and Shopify Services",
-  ],
-  [
-    "Web App Development",
-    "SaaS Product Services",
-    "IT Staffing Services",
-  ],
-  [
-    "Blockchain Development",
-    "Digital Marketing",
-  ],
-  [
-    "Mobile App Development",
-  ],
-];
+import { services } from "@/data/services";
 
 const portfolioDropdown = [
   [
@@ -176,26 +157,18 @@ const Navbar = () => {
                   onMouseLeave={handleServicesMouseLeave}
                 >
                   <div className="mx-auto w-full max-w-7xl px-8 py-12">
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
-                      {servicesDropdown.map((column, colIdx) => (
-                        <div key={colIdx} className="space-y-6">
-                          {column.map((item, itemIdx) => (
-                            <Link
-                              key={itemIdx}
-                              href={`/services/${item
-                                .toLowerCase()
-                                .replace(/\s+/g, "-")}`}
-                              onClick={() => setIsServicesOpen(false)}
-                              className="group/item block transition-all duration-300 hover:translate-x-2"
-                            >
-                              <div className="flex items-start space-x-3">
-                                <span className="text-gray-700 text-base font-medium leading-relaxed hover:text-darkpurple transition-colors duration-200">
-                                  {item}
-                                </span>
-                              </div>
-                            </Link>
-                          ))}
-                        </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-5">
+                      {services.map((service) => (
+                        <Link
+                          key={service.slug}
+                          href={`/services/${service.slug}`}
+                          onClick={() => setIsServicesOpen(false)}
+                          className="group/item block transition-all duration-300 hover:translate-x-1"
+                        >
+                          <span className="text-gray-700 text-base font-medium leading-relaxed hover:text-darkpurple transition-colors duration-200">
+                            {service.name}
+                          </span>
+                        </Link>
                       ))}
                     </div>
                   </div>
@@ -268,7 +241,7 @@ const Navbar = () => {
 
           <Link
             href="/contact"
-            className="hidden lg:flex text-base font-semibold bg-darkpurple text-white py-2 px-6 rounded-full hover:bg-navyblue transition-all duration-200 shadow-md hover:shadow-lg flex-shrink-0"
+            className="btn-primary hidden flex-shrink-0 lg:flex"
           >
             Contact us
           </Link>
@@ -316,18 +289,16 @@ const Navbar = () => {
               </button>
               {isMobileServicesOpen && (
                 <div className="mt-1 space-y-1 bg-gray-50 rounded-lg mx-2 mb-2 animate-in fade-in slide-in-from-top-2 duration-300 overflow-hidden">
-                  {servicesDropdown.flat().map((item, index) => (
+                  {services.map((service) => (
                     <Link
-                      key={index}
-                      href={`/services/${item
-                        .toLowerCase()
-                        .replace(/\s+/g, "-")}`}
+                      key={service.slug}
+                      href={`/services/${service.slug}`}
                       onClick={closeMobileMenu}
                       className="group/item block py-3 px-4 rounded-lg hover:bg-white hover:shadow-sm transition-all duration-200 border-b border-purple last:border-b-0"
                     >
                       <div className="flex items-start space-x-3">
                         <span className="text-gray-700 text-sm font-medium hover:text-darkpurple transition-colors duration-200 leading-relaxed">
-                          {item}
+                          {service.name}
                         </span>
                       </div>
                     </Link>
@@ -385,7 +356,7 @@ const Navbar = () => {
               <Link
                 href="/contact"
                 onClick={closeMobileMenu}
-                className="w-full block text-center text-base font-semibold bg-darkpurple text-white py-4 px-4 rounded-full hover:bg-navyblue transition-all duration-200 shadow-md hover:shadow-lg"
+                className="btn-primary w-full"
               >
                 Contact us
               </Link>

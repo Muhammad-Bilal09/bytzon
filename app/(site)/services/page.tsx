@@ -5,6 +5,8 @@ import ProjectsSection from '@/app/components/ServicesPage/projectSection';
 import TechStackSection from '@/app/components/ServicesPage/stackSection';
 import { buildMetadata } from '@/lib/seo';
 import JsonLd from '@/components/JsonLd';
+import ServicesGrid from '@/app/components/ServicesPage/ServicesGrid';
+import { services } from '@/data/services';
 
 export const metadata = buildMetadata({
   title: 'Bytzon Services | Web, Mobile, AI & Product Engineering',
@@ -32,14 +34,12 @@ export default function Services() {
     "description": "Explore Bytzon services including Web Development, Mobile Apps, AI/ML, and more.",
     "mainEntity": {
       "@type": "ItemList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "url": "https://www.bytzon.com/services/web-app-development", "name": "Web App Development" },
-        { "@type": "ListItem", "position": 2, "url": "https://www.bytzon.com/services/mobile-app-development", "name": "Mobile App Development" },
-        { "@type": "ListItem", "position": 3, "url": "https://www.bytzon.com/services/ai-machine-learning-solutions", "name": "AI & ML Solutions" },
-        { "@type": "ListItem", "position": 4, "url": "https://www.bytzon.com/services/blockchain-development", "name": "Blockchain Development" },
-        { "@type": "ListItem", "position": 5, "url": "https://www.bytzon.com/services/digital-marketing", "name": "Digital Marketing" },
-        { "@type": "ListItem", "position": 6, "url": "https://www.bytzon.com/services/game-development", "name": "Game Development" }
-      ]
+      "itemListElement": services.map((service, index) => ({
+        "@type": "ListItem",
+        "position": index + 1,
+        "url": `https://www.bytzon.com/services/${service.slug}`,
+        "name": service.name,
+      }))
     }
   };
 
@@ -47,6 +47,7 @@ export default function Services() {
     <main>
       <JsonLd data={jsonLd} />
       <ServicesHero />
+      <ServicesGrid />
       <ProjectsSection />
       <TechStackSection />
       <ServiceProcess />
@@ -54,4 +55,3 @@ export default function Services() {
     </main>
   )
 }
-

@@ -4,9 +4,9 @@ import WordPressShopifyClient from './WordPressShopifyClient';
 import JsonLd from '@/components/JsonLd';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Top WordPress & Shopify Development Company | GenSols Technologies',
-  description: 'Gensols provides professional WordPress and Shopify development. We build custom themes, scale e-commerce stores, and optimize CMS platforms for maximum performance and ROI.',
-  canonical: 'https://www.gensols.org/services/wordpress-and-shopify-services',
+  title: 'WordPress & Shopify Development Services',
+  description: 'Bytzon provides professional WordPress and Shopify development. We build custom themes, scale e-commerce stores, and optimize CMS platforms for performance and conversion.',
+  canonical: 'https://www.bytzon.com/services/wordpress-and-shopify-services',
   keywords: [
     'WordPress development services',
     'Shopify store development',
@@ -14,12 +14,12 @@ export const metadata: Metadata = buildMetadata({
     'Shopify e-commerce experts',
     'WooCommerce solutions',
     'CMS development company',
-    'Gensols WordPress services',
+    'Bytzon WordPress services',
     'Shopify Plus developers',
   ],
-  openGraphTitle: 'Expert WordPress & Shopify Solutions by GenSols Technologies',
+  openGraphTitle: 'Expert WordPress & Shopify Solutions by Bytzon',
   openGraphDescription: 'Building flexible and high-converting e-commerce and CMS platforms for global growth.',
-  image: 'https://www.gensols.org/images/services/cms-dev-og.png',
+  image: 'https://www.bytzon.com/images/logos/logo.png',
 });
 
 export default function WordPressShopifyPage() {
@@ -29,7 +29,7 @@ export default function WordPressShopifyPage() {
     "name": "WordPress & Shopify Development",
     "description": "Professional WordPress and Shopify development building custom themes and scaling e-commerce stores.",
     "provider": {
-      "@id": "https://www.gensols.org/#organization"
+      "@id": "https://www.bytzon.com/#organization"
     },
     "serviceType": "CMS & E-commerce Development",
     "areaServed": "Global"

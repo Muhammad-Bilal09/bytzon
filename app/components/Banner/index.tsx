@@ -1,6 +1,5 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState, useRef } from "react";
 
 const HeroIllustration = () => (
   <div className="relative w-full max-w-md aspect-square flex items-center justify-center">
@@ -82,40 +81,8 @@ const HeroIllustration = () => (
 );
 
 const Banner = () => {
-  const [animate, setAnimate] = useState(false);
-  const sectionRef = useRef(null);
-
-  useEffect(() => {
-    const link = document.createElement("link");
-    link.rel = "stylesheet";
-    link.href =
-      "https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css";
-    document.head.appendChild(link);
-
-    const element = sectionRef.current;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setAnimate(true);
-          observer.unobserve(entry.target);
-        }
-      },
-      { threshold: 0.2 }
-    );
-
-    if (element) {
-      observer.observe(element);
-    }
-
-    return () => {
-      document.head.removeChild(link);
-      if (element) observer.unobserve(element);
-    };
-  }, []);
-
   return (
-    <section ref={sectionRef} className="relative w-full overflow-hidden py-12 sm:py-20 lg:py-28 bg-gradient-to-b from-lightblue/30 via-white to-white">
+    <section className="relative w-full overflow-hidden py-8 sm:py-14 lg:py-16 bg-gradient-to-b from-lightblue/30 via-white to-white">
       {/* Premium Tech Orbs */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10">
         <div className="absolute -top-20 -right-20 w-[450px] h-[450px] bg-purple/8 rounded-full blur-[100px] opacity-70"></div>
@@ -123,8 +90,8 @@ const Banner = () => {
       </div>
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-12 lg:gap-8">
-          <div className={`lg:col-span-7 text-center lg:text-left ${animate ? "animate__animated animate__fadeInLeft animate__slower" : ""}`}>
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-4">
+          <div className="lg:col-span-7 text-center lg:text-left">
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold leading-[1.1] mb-6 tracking-tight text-gray-900">
               Custom Software <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue via-brightpurple to-purple">
@@ -137,20 +104,16 @@ const Banner = () => {
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-              <Link href="/contact">
-                <button className="w-full sm:w-auto text-base font-bold bg-gradient-to-r from-blue to-purple text-white py-4 px-10 rounded-xl hover:shadow-xl hover:shadow-purple/20 transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0">
-                  Get Started
-                </button>
+              <Link href="/contact" className="btn-primary w-full sm:w-auto">
+                Get Started
               </Link>
-              <Link href="/about">
-                <button className="w-full sm:w-auto text-base font-bold bg-white text-gray-700 border border-gray-200 py-4 px-10 rounded-xl hover:bg-gray-50 transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0">
-                  Learn More
-                </button>
+              <Link href="/about" className="btn-secondary w-full sm:w-auto">
+                Learn More
               </Link>
             </div>
           </div>
           
-          <div className={`lg:col-span-5 flex justify-center lg:justify-end ${animate ? "animate__animated animate__fadeInRight animate__slower" : ""} hidden lg:flex`}>
+          <div className="lg:col-span-5 flex justify-center lg:justify-end">
             <HeroIllustration />
           </div>
         </div>

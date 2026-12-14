@@ -21,7 +21,7 @@ export function buildMetadata({
   openGraphDescription,
   twitterTitle,
   twitterDescription,
-  image = 'https://bytzon.vercel.app/images/logos/logo.png',
+  image = 'https://www.bytzon.com/images/logos/logo.png',
 }: BuildMetadataOptions): Metadata {
   return {
     title,
@@ -62,4 +62,3 @@ export function buildMetadata({
     },
   };
 }
-

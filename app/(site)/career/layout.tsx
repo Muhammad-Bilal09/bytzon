@@ -5,7 +5,7 @@ export const metadata: Metadata = buildMetadata({
   title: 'Careers at Bytzon | Jobs, Internships & Growth Opportunities',
   description:
     'Join Bytzon and build your career in software development. Explore jobs, internships, and growth opportunities with our innovative tech team.',
-  canonical: 'https://bytzon.vercel.app/career',
+  canonical: 'https://www.bytzon.com/career',
   keywords: [
     'Bytzon careers',
     'software jobs',

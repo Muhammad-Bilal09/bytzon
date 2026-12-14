@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import nodemailer from "nodemailer";
 
 export async function GET() {
   try {
@@ -59,7 +60,49 @@ export async function POST(req: NextRequest) {
       },
     });
 
-    return NextResponse.json(newContact, { status: 201 });
+    const smtpHost = process.env.SMTP_HOST;
+    const smtpPort = Number(process.env.SMTP_PORT || 587);
+    const smtpUser = process.env.SMTP_USER;
+    const smtpPassword = process.env.SMTP_PASSWORD;
+    const notificationEmail = process.env.CONTACT_NOTIFICATION_EMAIL;
+    let emailNotification: "sent" | "not_configured" | "failed" = "not_configured";
+
+    if (smtpHost && smtpUser && smtpPassword && notificationEmail && Number.isInteger(smtpPort)) {
+      try {
+        const transporter = nodemailer.createTransport({
+          host: smtpHost,
+          port: smtpPort,
+          secure: smtpPort === 465,
+          auth: { user: smtpUser, pass: smtpPassword },
+        });
+        await transporter.sendMail({
+          from: process.env.SMTP_FROM || smtpUser,
+          to: notificationEmail,
+          replyTo: email,
+          subject: `New website enquiry from ${name}`,
+          text: [
+            `Name: ${name}`,
+            `Email: ${email}`,
+            `Phone: ${phone || "Not provided"}`,
+            `Company: ${company || "Not provided"}`,
+            "",
+            "Message:",
+            message,
+          ].join("\n"),
+        });
+        emailNotification = "sent";
+      } catch (error) {
+        emailNotification = "failed";
+        console.error("Contact notification email failed:", error);
+      }
+    } else {
+      console.warn("Contact notification email is not configured; submission was saved without email notification.");
+    }
+
+    return NextResponse.json(
+      { ...newContact, emailNotification },
+      { status: 201 },
+    );
   } catch (error) {
     console.error("Error creating contact:", error);
     return NextResponse.json(

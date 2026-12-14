@@ -5,15 +5,18 @@ type SocialLinkProps = {
   src: string;
   href: string;
   width: number;
+  label: string;
 };
-export default function SocialLink({ src, href }: SocialLinkProps) {
+export default function SocialLink({ src, href, width, label }: SocialLinkProps) {
   return (
     <Link
       href={href}
-      target="blank"
-      className=" border-2 border-grey rounded-[66%_28%_29%_71%_/36%_38%_60%_62%] hover:rounded-[49%_51%_61%_35%_/40%_64%_31%_60%] hover:bg-white transition-all duration-500 ease-in-out block"
+      target="_blank"
+      rel="noreferrer"
+      aria-label={label}
+      className="inline-flex items-center justify-center rounded-full border border-white/15 p-2 transition-colors hover:border-white/40 hover:bg-white/10"
     >
-      <Image src={src} alt="link" className="rotate-3d-effect  p-2" />
+      <Image src={src} alt="" width={width} height={width} />
     </Link>
   );
 }

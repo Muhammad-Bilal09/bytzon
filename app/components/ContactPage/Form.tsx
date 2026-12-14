@@ -1,6 +1,7 @@
 "use client"
 import { useState } from 'react';
 import { EnvelopeIcon, PhoneIcon, MapPinIcon } from '@heroicons/react/24/outline';
+import { contactDetails } from '@/data/contact';
 
 interface ContactFormData {
   name: string;
@@ -22,6 +23,7 @@ const ContactForm = () => {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [notificationNote, setNotificationNote] = useState<string | null>(null);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -52,7 +54,11 @@ const ContactForm = () => {
       }
 
       const result = await response.json();
-      console.log('Form submitted successfully:', result);
+      setNotificationNote(
+        result.emailNotification === 'sent'
+          ? null
+          : 'Your message was saved, but the team email notification could not be confirmed.',
+      );
       
       setSubmitted(true);
       setFormData({
@@ -79,14 +85,14 @@ const ContactForm = () => {
     {
       icon: EnvelopeIcon,
       title: "Email",
-      value: "contact@bytzon.com",
-      href: "mailto:contact@bytzon.com"
+      value: contactDetails.email,
+      href: `mailto:${contactDetails.email}`
     },
     {
       icon: PhoneIcon,
       title: "Phone",
-      value: "+1-406-2299588",
-      href: "tel:+14062299588"
+      value: contactDetails.phone,
+      href: `tel:${contactDetails.phone}`
     },
     {
       icon: MapPinIcon,
@@ -145,6 +151,7 @@ const ContactForm = () => {
               <div className='bg-green-50 border border-green-200 text-green-700 px-6 py-4 rounded-xl text-sm'>
                 <p className='font-bold'>Thank you for your message!</p>
                 <p className="mt-1">We&apos;ll get back to you as soon as possible.</p>
+                {notificationNote && <p className="mt-2 text-amber-800">{notificationNote}</p>}
               </div>
             ) : (
               <form onSubmit={handleSubmit} className='space-y-6'>
@@ -227,7 +234,7 @@ const ContactForm = () => {
                 <button
                   type="submit"
                   disabled={loading}
-                  className='w-full bg-gradient-to-r from-blue to-purple text-white font-bold py-3.5 px-6 rounded-xl hover:shadow-xl hover:shadow-purple/20 transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 text-sm sm:text-base'
+                  className='btn-primary w-full gap-2 disabled:cursor-not-allowed disabled:opacity-50'
                 >
                   {loading ? (
                     <>

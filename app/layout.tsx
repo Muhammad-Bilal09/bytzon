@@ -2,15 +2,15 @@ import './globals.css';
 import Script from 'next/script';
 import { Metadata } from 'next';
 import JsonLd from '@/components/JsonLd';
-
-export const viewport = {
-  width: 'device-width',
-  initialScale: 1.0,
-  themeColor: '#3B82F6',
-};
+import { contactDetails } from '@/data/contact';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://bytzon.vercel.app'),
+  metadataBase: new URL('https://www.bytzon.com'),
+  viewport: {
+    width: 'device-width',
+    initialScale: 1.0,
+  },
+  themeColor: '#3B82F6',
   icons: {
     icon: '/favicon.ico',
   },
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     'Software Engineering Outsourcing',
     'Startup Product Development'
   ],
-  authors: [{ name: 'Bytzon', url: 'https://bytzon.vercel.app' }],
+  authors: [{ name: 'Bytzon', url: 'https://www.bytzon.com' }],
   creator: 'Bytzon',
   publisher: 'Bytzon',
   robots: {
@@ -49,11 +49,11 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Custom Software Development Company | Bytzon',
     description: 'Bytzon delivers custom software development, AI integration, and scalable digital solutions for startups and enterprises.',
-    url: 'https://bytzon.vercel.app',
+    url: 'https://www.bytzon.com',
     siteName: 'Bytzon',
     images: [
       {
-        url: 'https://bytzon.vercel.app/images/logos/logo.png',
+        url: 'https://www.bytzon.com/images/logos/logo.png',
         width: 1200,
         height: 630,
         alt: 'Bytzon - Software Development & AI Company',
@@ -67,12 +67,12 @@ export const metadata: Metadata = {
     title: 'Bytzon LLC - Software Development & AI Solutions',
     description: 'Bytzon provides innovative software development, web design, mobile apps, AI solutions, and technology consulting services for businesses.',
     creator: '@bytzon',
-    images: ['https://bytzon.vercel.app/images/logos/logo.png'],
+    images: ['https://www.bytzon.com/images/logos/logo.png'],
   },
   alternates: {
-    canonical: 'https://bytzon.vercel.app',
+    canonical: 'https://www.bytzon.com',
     languages: {
-      'en-US': 'https://bytzon.vercel.app',
+      'en-US': 'https://www.bytzon.com',
     },
   },
   verification: {
@@ -90,13 +90,13 @@ export default function RootLayout({
     "@graph": [
       {
         "@type": "Organization",
-        "@id": "https://bytzon.vercel.app/#organization",
+        "@id": "https://www.bytzon.com/#organization",
         "name": "Bytzon LLC",
-        "url": "https://bytzon.vercel.app",
-        "logo": "https://bytzon.vercel.app/images/logos/logo.png",
+        "url": "https://www.bytzon.com",
+        "logo": "https://www.bytzon.com/images/logos/logo.png",
         "description": "Bytzon provides innovative software development, web design, mobile apps, AI solutions, and technology consulting services for businesses.",
-        "email": "contact@bytzon.com",
-        "telephone": "+1-406-2299588",
+        "email": contactDetails.email,
+        "telephone": contactDetails.phone,
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "30 N Gould St 39672",
@@ -112,25 +112,25 @@ export default function RootLayout({
         ],
         "contactPoint": {
           "@type": "ContactPoint",
-          "telephone": "+1-406-2299588",
+          "telephone": contactDetails.phone,
           "contactType": "customer service",
-          "email": "contact@bytzon.com",
+          "email": contactDetails.email,
           "areaServed": "Global",
           "availableLanguage": "English"
         }
       },
       {
         "@type": "Website",
-        "@id": "https://bytzon.vercel.app/#website",
-        "url": "https://bytzon.vercel.app",
+        "@id": "https://www.bytzon.com/#website",
+        "url": "https://www.bytzon.com",
         "name": "Bytzon",
         "description": "Innovative Software Development & AI Solutions",
         "publisher": {
-          "@id": "https://bytzon.vercel.app/#organization"
+          "@id": "https://www.bytzon.com/#organization"
         },
         "potentialAction": {
           "@type": "SearchAction",
-          "target": "https://bytzon.vercel.app/search?q={search_term_string}",
+          "target": "https://www.bytzon.com/search?q={search_term_string}",
           "query-input": "required name=search_term_string"
         }
       }

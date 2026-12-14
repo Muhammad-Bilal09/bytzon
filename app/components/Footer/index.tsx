@@ -5,6 +5,8 @@ import linkdin from "@/assets/tech_stack/linkdin.svg";
 import instagram from "@/assets/tech_stack/instagram.svg";
 import freelancer from "@/assets/tech_stack/freelancer.svg";
 import SocialLink from "../atom/socialLinks";
+import { services } from "@/data/services";
+import { contactDetails } from "@/data/contact";
 
 interface ProductType {
   id: number;
@@ -17,21 +19,25 @@ const socialLinks = [
     href: "https://www.facebook.com/profile.php?id=61560008387397",
     src: facebook,
     width: 12,
+    label: "Facebook",
   },
   {
     href: "https://www.linkedin.com/company/bytzon",
     src: linkdin,
     width: 20,
+    label: "LinkedIn",
   },
   {
     href: "https://www.instagram.com/bytzon.tech",
     src: instagram,
     width: 20,
+    label: "Instagram",
   },
   {
     href: "https://www.freelancer.com/u/mrabdullahsaigal",
     src: freelancer,
     width: 20,
+    label: "Freelancer",
   },
 ];
 
@@ -49,22 +55,10 @@ const products: ProductType[] = [
   {
     id: 2,
     section: "Services",
-    link: [
-      { name: "Web Development", href: "/services/web-app-development" },
-      { name: "Mobile Apps", href: "/services/mobile-app-development" },
-      {
-        name: "Blockchain Development",
-        href: "/services/blockchain-development",
-      },
-      {
-        name: "AI/ML Solutions",
-        href: "/services/ai-machine-learning-solutions",
-      },
-      { name: "Digital Marketing", href: "/services/digital-marketing" },
-      { name: "Game Development", href: "/services/game-development" },
-      { name: "SaaS Solutions", href: "/services/saas-product-services" },
-      { name: "WordPress & CMS", href: "/services/wordpress-and-shopify-services" },
-    ],
+    link: services.map((service) => ({
+      name: service.name,
+      href: `/services/${service.slug}`,
+    })),
   },
   {
     id: 3,
@@ -98,25 +92,26 @@ const Footer = () => {
               Bytzon is a next-generation software development agency specializing in custom web applications, mobile app engineering, artificial intelligence, and scalable enterprise architectures.
             </p>
 
-            {/* <div className="flex space-x-4">
+            <div className="flex space-x-3">
               {socialLinks.map((value, index) => (
                 <SocialLink
-                  key={index}
+                  key={value.href}
                   href={value.href}
                   src={value.src}
                   width={value.width}
+                  label={value.label}
                 />
               ))}
-            </div> */}
+            </div>
           </div>
 
-          <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-8 lg:gap-12">
+          <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-8 lg:gap-10">
             {/* Quick Links */}
-            <div className="group relative">
+            <div className="group relative sm:col-span-2 lg:col-span-1">
               <p className="text-white text-base font-bold mb-4">
                 {products[0].section}
               </p>
-              <ul className="space-y-2.5">
+              <ul className="space-y-2">
                 {products[0].link.map((link, index) => (
                   <li key={index}>
                     <Link
@@ -135,7 +130,7 @@ const Footer = () => {
               <p className="text-white text-base font-bold mb-4">
                 {products[1].section}
               </p>
-              <ul className="space-y-2.5">
+              <ul className="space-y-2">
                 {products[1].link.map((link, index) => (
                   <li key={index}>
                     <Link
@@ -177,19 +172,19 @@ const Footer = () => {
                 <p>
                   <strong>Email:</strong>{" "}
                   <a
-                    href="mailto:contact@bytzon.com"
+                    href={`mailto:${contactDetails.email}`}
                     className="hover:text-white transition-colors duration-200"
                   >
-                    contact@bytzon.com
+                    {contactDetails.email}
                   </a>
                 </p>
                 <p>
                   <strong>Phone:</strong>{" "}
                   <a
-                    href="tel:+923001464412"
+                    href={`tel:${contactDetails.phone}`}
                     className="hover:text-white transition-colors duration-200"
                   >
-                    +923001464412
+                    {contactDetails.phone}
                   </a>
                 </p>
                 {/* <p>

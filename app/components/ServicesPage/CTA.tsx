@@ -14,10 +14,10 @@ const ServicesCTA = () => {
                         Get started with Bytzon today. Our team is ready to discuss your project and create a custom, high-performance solution tailored to your exact needs.
                     </p>
                     <div className='pt-4 flex flex-col sm:flex-row gap-4 justify-center'>
-                        <Link href="/contact" className='bg-white text-purple font-bold py-4 px-8 rounded-xl hover:bg-purple-50 hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 inline-block text-center'>
+                        <Link href="/contact" className='btn-primary'>
                             Schedule a Consultation
                         </Link>
-                        <Link href="/about" className='bg-white/10 border border-white/20 text-white font-bold py-4 px-8 rounded-xl hover:bg-white/20 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 inline-block text-center'>
+                        <Link href="/about" className='inline-flex items-center justify-center rounded-xl border border-white/20 bg-white/10 px-8 py-3.5 font-bold text-white transition-colors hover:bg-white/20'>
                             Learn More About Us
                         </Link>
                     </div>

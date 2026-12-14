@@ -103,7 +103,7 @@ export default function NotFound() {
               <div style={{ textAlign: "left" }}>
                 <p style={{ fontWeight: "500" }}>Call Us</p>
                 <a href="tel:+923123456789" style={{ color: "#d1d5db" }}>
-                  +1-406-2299588
+                  +923001464412
                 </a>
               </div>
             </div>

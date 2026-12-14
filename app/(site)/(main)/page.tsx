@@ -16,6 +16,7 @@ import ScrollVideoSection from '@/app/components/Scroll/ScrollVideoSection';
 import ServicesHero from '@/app/components/ServicesPage/Hero';
 import { buildMetadata } from '@/lib/seo';
 import JsonLd from '@/components/JsonLd';
+import { contactDetails } from '@/data/contact';
 
 export const metadata = buildMetadata({
   title: 'Bytzon | Multi-Service Software Development & AI Company',
@@ -72,7 +73,7 @@ export default function Home() {
         "image": "https://www.bytzon.com/images/logos/logo.png",
         "@id": "https://www.bytzon.com/#organization",
         "url": "https://www.bytzon.com",
-        "telephone": "+1-406-2299588",
+        "telephone": contactDetails.phone,
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "30 N Gould St 39672",

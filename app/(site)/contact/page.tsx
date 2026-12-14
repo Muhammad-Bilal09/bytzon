@@ -2,12 +2,13 @@ import ContactHero from '@/app/components/ContactPage/Hero';
 import ContactForm from '@/app/components/ContactPage/Form';
 import { buildMetadata } from '@/lib/seo';
 import JsonLd from '@/components/JsonLd';
+import { contactDetails } from '@/data/contact';
 
 export const metadata = buildMetadata({
   title: 'Contact Bytzon | Get a Free Quote for Your Next Software Project',
   description:
     'Ready to build your next digital product? Contact Bytzon for expert consulting in AI, web development, and mobile apps. Get a custom quote today.',
-  canonical: 'https://bytzon.vercel.app/contact',
+  canonical: 'https://www.bytzon.com/contact',
   keywords: [
     'contact Bytzon',
     'software project inquiry',
@@ -27,24 +28,24 @@ export default function Contact() {
     "@graph": [
       {
         "@type": "WebPage",
-        "@id": "https://bytzon.vercel.app/contact/#webpage",
-        "url": "https://bytzon.vercel.app/contact",
+        "@id": "https://www.bytzon.com/contact/#webpage",
+        "url": "https://www.bytzon.com/contact",
         "name": "Contact Bytzon",
         "description": "Reach out to Bytzon for software development and AI consulting inquiries.",
         "publisher": {
-          "@id": "https://bytzon.vercel.app/#organization"
+          "@id": "https://www.bytzon.com/#organization"
         }
       },
       {
         "@type": "LocalBusiness",
-        "@id": "https://bytzon.vercel.app/#localbusiness",
+        "@id": "https://www.bytzon.com/#localbusiness",
         "name": "Bytzon LLC",
-        "image": "https://bytzon.vercel.app/images/logos/logo.png",
-        "telephone": "+923001464412",
-        "email": "contact@bytzon.vercel.app",
-        "url": "https://bytzon.vercel.app/contact",
+        "image": "https://www.bytzon.com/images/logos/logo.png",
+        "telephone": contactDetails.phone,
+        "email": contactDetails.email,
+        "url": "https://www.bytzon.com/contact",
         "parentOrganization": {
-          "@id": "https://bytzon.vercel.app/#organization"
+          "@id": "https://www.bytzon.com/#organization"
         }
       }
     ]
@@ -58,4 +59,3 @@ export default function Contact() {
     </main>
   )
 }
-

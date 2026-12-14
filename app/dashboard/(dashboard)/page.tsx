@@ -10,6 +10,8 @@ import {
   NewspaperIcon,
   ClipboardDocumentListIcon,
   CogIcon,
+  WrenchScrewdriverIcon,
+  KeyIcon,
 } from "@heroicons/react/24/outline";
 import { useRouter } from "next/navigation";
 import Dashboard from "@/app/dashboard/components/dashboardPage";
@@ -18,6 +20,8 @@ import Careers from "@/app/dashboard/careerPage/page";
 import JobApplicationsPage from "@/app/dashboard/job-applications/page";
 import ArticlesDashboard from "../blogs/page";
 import Contact from "@/app/dashboard/contacts/page";
+import ServicesManagement from "@/app/dashboard/components/ServicesManagement";
+import SecuritySettings from "@/app/dashboard/components/SecuritySettings";
 
 const Sidebar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -48,6 +52,8 @@ const Sidebar = () => {
     { label: "Careers", icon: BriefcaseIcon },
     { label: "Job Applications", icon: ClipboardDocumentListIcon },
     { label: "Projects", icon: CogIcon },
+    { label: "Services", icon: WrenchScrewdriverIcon },
+    { label: "Security", icon: KeyIcon },
   ];
 
   useEffect(() => {
@@ -124,6 +130,10 @@ const Sidebar = () => {
         return <JobApplicationsPage />;
       case "Projects":
         return <Projects />;
+      case "Services":
+        return <ServicesManagement />;
+      case "Security":
+        return <SecuritySettings />;
 
       default:
         return <Contact />;

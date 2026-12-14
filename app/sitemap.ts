@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next'
 import { prisma } from '@/lib/prisma'
+import { services } from '@/data/services'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Fetch dynamic content
@@ -75,18 +76,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]
 
   // Service pages
-  const servicePages = [
-    'ai-machine-learning-solutions',
-    'blockchain-development',
-    'digital-marketing',
-    'game-development',
-    'it-staffing-services',
-    'mobile-app-development',
-    'saas-product-services',
-    'web-app-development',
-    'wordpress-and-shopify-services'
-  ].map(service => ({
-    url: `${baseUrl}/services/${service}`,
+  const servicePages = services.map(service => ({
+    url: `${baseUrl}/services/${service.slug}`,
     lastModified: new Date(),
     changeFrequency: 'monthly' as const,
     priority: 0.7,
