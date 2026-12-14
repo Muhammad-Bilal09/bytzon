@@ -105,9 +105,9 @@ const Footer = () => {
             </div>
           </div>
 
-          <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-8 lg:gap-10">
+          <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-12 gap-8 lg:gap-10">
             {/* Quick Links */}
-            <div className="group relative sm:col-span-2 lg:col-span-1">
+            <div className="group relative lg:col-span-2">
               <p className="text-white text-base font-bold mb-4">
                 {products[0].section}
               </p>
@@ -126,11 +126,11 @@ const Footer = () => {
             </div>
 
             {/* Services */}
-            <div className="group relative">
+            <div className="group relative col-span-2 sm:col-span-2 lg:col-span-5">
               <p className="text-white text-base font-bold mb-4">
                 {products[1].section}
               </p>
-              <ul className="space-y-2">
+              <ul className="grid grid-cols-2 gap-x-4 gap-y-2">
                 {products[1].link.map((link, index) => (
                   <li key={index}>
                     <Link
@@ -145,7 +145,7 @@ const Footer = () => {
             </div>
 
             {/* Company */}
-            <div className="group relative">
+            <div className="group relative lg:col-span-2">
               <p className="text-white text-base font-bold mb-4">
                 {products[2].section}
               </p>
@@ -164,7 +164,7 @@ const Footer = () => {
             </div>
 
             {/* Contact Information */}
-            <div className="group relative">
+            <div className="group relative col-span-2 lg:col-span-3">
               <p className="text-white text-base font-bold mb-4">
                 Contact
               </p>
