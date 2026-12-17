@@ -14,9 +14,12 @@ export default function Breadcrumbs() {
 
     const breadcrumbs = pathSegments.map((segment, index) => {
         const href = `/${pathSegments.slice(0, index + 1).join("/")}`;
-        const label = segment
+        const titleCaseLabel = segment
             .replace(/-/g, " ")
             .replace(/\b\w/g, (char) => char.toUpperCase());
+        const label = titleCaseLabel.replace(/\b(seo|aso|oem|dsp)\b/gi, (acronym) =>
+            acronym.toUpperCase(),
+        );
         return { label, href };
     });
 

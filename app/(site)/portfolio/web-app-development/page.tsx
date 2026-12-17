@@ -9,15 +9,15 @@ import { Metadata } from 'next';
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Web App Development Portfolio | Scalable Web Solutions | GenSols',
-  description: 'View our web application development projects. From enterprise SaaS platforms to complex web portals, see how GenSols delivers scalable and responsive web solutions.',
-  canonical: 'https://www.gensols.org/portfolio/web-app-development',
+  title: 'Web App Development Portfolio | Scalable Web Solutions | Bytzon',
+  description: 'View our web application development projects. From enterprise SaaS platforms to complex web portals, see how Bytzon delivers scalable and responsive web solutions.',
+  canonical: 'https://www.bytzon.com/portfolio/web-app-development',
   keywords: [
     'Web app portfolio',
     'SaaS development case studies',
     'React projects showcase',
     'Full-stack web applications',
-    'GenSols web expertise',
+    'Bytzon web expertise',
     'Next.js development portfolio',
   ],
 });
@@ -76,10 +76,10 @@ export default async function PortfolioPage() {
       {
         "@type": "CollectionPage",
         "name": "Web Application Development Project Portfolio",
-        "description": "Scalable and high-performance web applications developed by GenSols Technologies.",
-        "url": "https://www.gensols.org/portfolio/web-app-development",
+        "description": "Scalable and high-performance web applications developed by Bytzon Technologies.",
+        "url": "https://www.bytzon.com/portfolio/web-app-development",
         "publisher": {
-          "@id": "https://www.gensols.org/#organization"
+          "@id": "https://www.bytzon.com/#organization"
         }
       },
       {
@@ -96,7 +96,7 @@ export default async function PortfolioPage() {
             "image": item.image,
             "keywords": item.tech,
             "author": {
-              "@id": "https://www.gensols.org/#organization"
+              "@id": "https://www.bytzon.com/#organization"
             }
           }
         }))

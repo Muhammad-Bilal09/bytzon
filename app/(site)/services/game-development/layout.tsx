@@ -2,17 +2,17 @@ import type { Metadata } from 'next';
 import { buildMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Game Development Services | GenSols',
+  title: 'Game Development Services | Bytzon',
   description:
-    'GenSols offers game development services for web and mobile—game design, development, optimization, and launch support.',
-  canonical: 'https://gensols.org/services/game-development',
-  keywords: ['game development', 'mobile game development', 'unity development', 'game design', 'GenSols'],
+    'Bytzon offers game development services for web and mobile—game design, development, optimization, and launch support.',
+  canonical: 'https://bytzon.com/services/game-development',
+  keywords: ['game development', 'mobile game development', 'unity development', 'game design', 'Bytzon'],
   openGraphTitle: 'Game Development Services',
   openGraphDescription:
-    'Design and build engaging games with GenSols—from concept to launch.',
-  twitterTitle: 'Game Development | GenSols',
+    'Design and build engaging games with Bytzon—from concept to launch.',
+  twitterTitle: 'Game Development | Bytzon',
   twitterDescription:
-    'Build engaging games with GenSols game development services.',
+    'Build engaging games with Bytzon game development services.',
 });
 
 export default function Layout({

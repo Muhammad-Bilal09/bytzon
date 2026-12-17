@@ -19,7 +19,7 @@ export async function GET() {
             metaDescription: service.metaDescription,
             order,
         },
-        update: {},
+        update: { title: service.name },
       });
     }
 

@@ -262,7 +262,7 @@ const Navbar = () => {
       {isMobileMenuOpen && (
         <div
           ref={mobileMenuRef}
-          className="lg:hidden bg-white border-t border-gray-200 animate-in fade-in slide-in-from-top-2 duration-300 fixed inset-0 top-16 sm:top-20 z-40 overflow-y-auto"
+          className="lg:hidden bg-white border-t border-gray-200 animate-in fade-in slide-in-from-top-2 duration-300 fixed inset-0 top-16 sm:top-20 z-[60] overflow-y-auto"
         >
           <div className="px-4 py-4 space-y-1 h-full pb-20">
             <Link href="/about" onClick={closeMobileMenu}>

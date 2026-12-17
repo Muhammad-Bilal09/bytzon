@@ -99,7 +99,7 @@ export default function RootLayout({
         "telephone": contactDetails.phone,
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "30 N Gould St 39672",
+          "streetAddress": "30 N Gould St",
           "addressLocality": "Sheridan",
           "addressRegion": "WY",
           "postalCode": "82801",

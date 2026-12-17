@@ -23,7 +23,7 @@ type JobWithTags = Job & { tags: string[] };
 export const metadata: Metadata = buildMetadata({
   title: 'Careers | Join Elite Tech Teams at Bytzon',
   description: 'Join our innovative team of developers, designers, and AI experts. Explore exciting career opportunities, flexible remote roles, and grow your career with Bytzon.',
-  canonical: 'https://www.gensols.org/career',
+  canonical: 'https://www.bytzon.com/career',
   keywords: [
     'Tech jobs at Bytzon',
     'Software developer careers',
@@ -49,12 +49,12 @@ export default async function CareerPage() {
     "@graph": [
       {
         "@type": "WebPage",
-        "@id": "https://www.gensols.org/career/#webpage",
-        "url": "https://www.gensols.org/career",
+        "@id": "https://www.bytzon.com/career/#webpage",
+        "url": "https://www.bytzon.com/career",
         "name": "Careers at Bytzon",
         "description": "Join our innovative team of developers, designers, and AI experts.",
         "publisher": {
-          "@id": "https://www.gensols.org/#organization"
+          "@id": "https://www.bytzon.com/#organization"
         }
       },
       {
@@ -66,7 +66,7 @@ export default async function CareerPage() {
           "position": index + 1,
           "item": {
             "@type": "JobPosting",
-            "@id": `https://www.gensols.org/career/${job.id}/#jobposting`,
+            "@id": `https://www.bytzon.com/career/${job.id}/#jobposting`,
             "title": job.title,
             "description": job.description,
             "employmentType": job.type,
@@ -80,9 +80,9 @@ export default async function CareerPage() {
               }
             },
             "hiringOrganization": {
-              "@id": "https://www.gensols.org/#organization"
+              "@id": "https://www.bytzon.com/#organization"
             },
-            "url": `https://www.gensols.org/career/${job.id}`
+            "url": `https://www.bytzon.com/career/${job.id}`
           }
         }))
       }
@@ -107,12 +107,13 @@ export default async function CareerPage() {
               </span>
             </h1>
             <p className="text-lg sm:text-xl mb-8 leading-relaxed text-gray-600">
-              Join our innovative team and shape the digital world. Explore exciting career
-              opportunities where your skills will make a real impact.
+              {jobsData.length > 0
+                ? "Join our team and explore current opportunities where your skills can make an impact."
+                : "No open positions right now. Send your CV to contact@bytzon.com for consideration when a suitable role becomes available."}
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
-              <Link href="/career#jobs" className="bg-gradient-to-r from-blue to-purple text-white px-8 py-3.5 rounded-xl font-bold text-sm sm:text-base hover:shadow-xl hover:shadow-purple/20 transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0">
-                View Open Positions
+              <Link href={jobsData.length > 0 ? "/career#jobs" : "mailto:contact@bytzon.com?subject=CV%20for%20future%20opportunities"} className="bg-gradient-to-r from-blue to-purple text-white px-8 py-3.5 rounded-xl font-bold text-sm sm:text-base hover:shadow-xl hover:shadow-purple/20 transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0">
+                {jobsData.length > 0 ? "View Open Positions" : "Send Your CV"}
               </Link>
               <Link href="/about" className="bg-white border border-gray-250 text-gray-700 px-8 py-3.5 rounded-xl font-bold text-sm sm:text-base hover:bg-gray-50 transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0">
                 Learn About Us
@@ -130,13 +131,21 @@ export default async function CareerPage() {
               Active Job Listings
             </h2>
             <p className="text-sm sm:text-base text-gray-500 leading-relaxed">
-              Explore our current openings and find the perfect role to match your skills and aspirations.
+              {jobsData.length > 0
+                ? "Explore our current openings and find the right role for your skills."
+                : "No open positions right now. Send your CV to contact@bytzon.com."}
             </p>
           </div>
 
           {jobsData.length === 0 ? (
             <div className="text-center py-12 bg-gray-50 border border-gray-150 rounded-2xl max-w-lg mx-auto">
-              <p className="text-gray-500 text-sm">No job openings available at the moment. Please check back later.</p>
+              <p className="text-gray-500 text-sm">
+                No open positions right now.{" "}
+                <a className="font-semibold text-purple hover:underline" href="mailto:contact@bytzon.com?subject=CV%20for%20future%20opportunities">
+                  Send your CV
+                </a>
+                .
+              </p>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
@@ -297,8 +306,8 @@ export default async function CareerPage() {
             Join our team of innovators and help us build solutions that transform industries.
           </p>
           <div className="pt-4 flex flex-wrap gap-4 justify-center">
-            <Link href="/career#jobs" className="bg-white text-purple px-8 py-3.5 rounded-xl font-bold text-sm sm:text-base hover:bg-purple-50 hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300">
-              Browse All Openings
+            <Link href={jobsData.length > 0 ? "/career#jobs" : "mailto:contact@bytzon.com?subject=CV%20for%20future%20opportunities"} className="bg-white text-purple px-8 py-3.5 rounded-xl font-bold text-sm sm:text-base hover:bg-purple-50 hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300">
+              {jobsData.length > 0 ? "Browse All Openings" : "Send Your CV"}
             </Link>
             <Link href="/contact" className="bg-white/10 border border-white/20 text-white px-8 py-3.5 rounded-xl font-bold text-sm sm:text-base hover:bg-white/20 hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300">
               Contact Our Team

@@ -8,7 +8,6 @@ import Ourteam from '@/app/components/Ourteam/index';
 import Featured from '@/app/components/Featured/index';
 import Manage from '@/app/components/Manage/index';
 import FAQ from '@/app/components/FAQ/index';
-import Testimonials from '@/app/components/Testimonials/index';
 import Articles from '@/app/components/Articles/index';
 import Joinus from '@/app/components/Joinus/index';
 import Insta from '@/app/components/Insta/index';
@@ -17,6 +16,7 @@ import ServicesHero from '@/app/components/ServicesPage/Hero';
 import { buildMetadata } from '@/lib/seo';
 import JsonLd from '@/components/JsonLd';
 import { contactDetails } from '@/data/contact';
+import GrowthServices from '@/app/components/GrowthServices';
 
 export const metadata = buildMetadata({
   title: 'Bytzon | Multi-Service Software Development & AI Company',
@@ -76,7 +76,7 @@ export default function Home() {
         "telephone": contactDetails.phone,
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "30 N Gould St 39672",
+          "streetAddress": "30 N Gould St",
           "addressLocality": "Sheridan",
           "addressRegion": "WY",
           "postalCode": "82801",
@@ -105,6 +105,7 @@ export default function Home() {
       <Banner />
       {/* <Aboutus /> */}
       <ServicesHero headingTag="h2" />
+      <GrowthServices />
       {/* <ScrollVideoSection /> */}
       {/* <Dedicated /> */}
       <Digital />
@@ -114,7 +115,7 @@ export default function Home() {
       {/* <Featured /> */}
       {/* <Manage /> */}
       <Articles />
-      <Testimonials />
+      {/* Client testimonials stay hidden until their attribution details are verified. */}
       <FAQ />
       <Joinus />
       {/* <Insta /> */}

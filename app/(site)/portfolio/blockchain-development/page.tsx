@@ -9,15 +9,15 @@ import { Metadata } from 'next';
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Blockchain Development Portfolio | Decentralized Solutions | GenSols',
-  description: 'Explore our blockchain development projects. From DeFi applications to custom smart contracts, see how GenSols delivers secure and scalable decentralized solutions.',
-  canonical: 'https://www.gensols.org/portfolio/blockchain-development',
+  title: 'Blockchain Development Portfolio | Decentralized Solutions | Bytzon',
+  description: 'Explore our blockchain development projects. From DeFi applications to custom smart contracts, see how Bytzon delivers secure and scalable decentralized solutions.',
+  canonical: 'https://www.bytzon.com/portfolio/blockchain-development',
   keywords: [
     'Blockchain portfolio',
     'DApp development case studies',
     'Smart contract projects',
     'DeFi solutions',
-    'GenSols blockchain expertise',
+    'Bytzon blockchain expertise',
     'Enterprise blockchain solutions',
   ],
 });
@@ -76,10 +76,10 @@ export default async function PortfolioPage() {
       {
         "@type": "CollectionPage",
         "name": "Blockchain Development Project Portfolio",
-        "description": "Secure and scalable blockchain solutions developed by GenSols Technologies.",
-        "url": "https://www.gensols.org/portfolio/blockchain-development",
+        "description": "Secure and scalable blockchain solutions developed by Bytzon Technologies.",
+        "url": "https://www.bytzon.com/portfolio/blockchain-development",
         "publisher": {
-          "@id": "https://www.gensols.org/#organization"
+          "@id": "https://www.bytzon.com/#organization"
         }
       },
       {
@@ -96,7 +96,7 @@ export default async function PortfolioPage() {
             "image": item.image,
             "keywords": item.tech,
             "author": {
-              "@id": "https://www.gensols.org/#organization"
+              "@id": "https://www.bytzon.com/#organization"
             }
           }
         }))

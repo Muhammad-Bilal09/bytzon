@@ -14,10 +14,17 @@ export default function ServicesGrid() {
     fetch("/api/services", { cache: "no-store" })
       .then(async (response) => {
         if (!response.ok) throw new Error("Unable to load service details.");
-        return (await response.json()) as ServiceDefinition[];
+        return (await response.json()) as Array<Pick<ServiceDefinition, "slug" | "summary">>;
       })
       .then((items) => {
-        if (active) setServiceItems(items);
+        if (!active) return;
+        const summaries = new Map(items.map((item) => [item.slug, item.summary]));
+        setServiceItems(
+          services.map((service) => ({
+            ...service,
+            summary: summaries.get(service.slug) ?? service.summary,
+          })),
+        );
       })
       .catch((error: unknown) => {
         console.error("Service catalog could not be refreshed:", error);

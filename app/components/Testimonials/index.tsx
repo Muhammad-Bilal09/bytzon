@@ -10,59 +10,19 @@ interface Testimonial {
   id: number;
   name: string;
   feedback: string;
+  company: string;
+  role: string;
+  projectType: string;
 }
 
 interface TestimonialsSectionProps {
   hometestimonials?: Testimonial[];
 }
 
-const defaultTestimonials: Testimonial[] = [
-  {
-    id: 1,
-    name: 'Atha K.',
-    feedback: 'Bytzon is just the Best! I highly recommend working with this expert company! They fixed the colour design of my tumblr blog, making sure that the music player seamlessly aligns with the overall aesthetics. They tended to every detail and were extremely smooth in communication.'
-  },
-  {
-    id: 2,
-    name: 'Rhys C.',
-    feedback: 'Thoroughly enjoy working with Bytzon, they are clearly capable and able to deliver the project as required. Will immediately hire them again to continue work for me. Would recommend.'
-  },
-  {
-    id: 3,
-    name: 'Halime B.',
-    feedback: 'It was nice working with them. We got along well with their team. See you in the next projects. Thanks for your effort.'
-  },
-  {
-    id: 4,
-    name: 'Whitney B.',
-    feedback: 'Bytzon team finished this project in record timing with no issues! I will definitely hire them for future projects!'
-  },
-  {
-    id: 5,
-    name: 'Nguyen T.',
-    feedback: 'Bytzon has very good developers. They have got great skills and are very kind to clients. I am eager to work with them in the future.'
-  },
-  {
-    id: 6,
-    name: 'Shane B.',
-    feedback: 'Great communication and reliability. They really knew what they were doing and did it in a timely manner!'
-  },
-  {
-    id: 7,
-    name: 'Yassir E.',
-    feedback: 'Very great service, they are often available to communicate. I recommend them for any software development project.'
-  },
-  {
-    id: 8,
-    name: 'Didik I.',
-    feedback: 'Fast delivery and perfect result. Excellent work on blockchain and smart contracts development.'
-  }
-];
-
 const ClientSection: React.FC<TestimonialsSectionProps> = ({
-  hometestimonials = defaultTestimonials,
+  hometestimonials = [],
 }) => {
-  const testimonials = hometestimonials || defaultTestimonials;
+  const testimonials = hometestimonials;
   const [animate, setAnimate] = useState(false);
   const sectionRef = useRef(null);
 
@@ -103,6 +63,8 @@ const ClientSection: React.FC<TestimonialsSectionProps> = ({
     'bg-gradient-to-r from-blue to-purple text-white shadow-lg shadow-purple/10',
     'bg-gradient-to-r from-purple to-brightpurple text-white shadow-lg shadow-purple/10',
   ];
+
+  if (testimonials.length === 0) return null;
 
   return (
     <section ref={sectionRef} className="mx-auto max-w-7xl px-4 py-16 sm:py-24 lg:px-8 relative overflow-hidden bg-gradient-to-b from-white to-gray-50">
@@ -175,8 +137,14 @@ const ClientSection: React.FC<TestimonialsSectionProps> = ({
                   <p className="text-sm leading-relaxed mb-4 flex-grow opacity-95">
                     &quot;{testimonial.feedback}&quot;
                   </p>
-                  <div className="flex items-center justify-between border-t border-white/10 pt-4 mt-auto">
-                    <h4 className="font-bold text-sm text-white">{testimonial.name}</h4>
+                  <div className="flex items-end justify-between gap-4 border-t border-white/10 pt-4 mt-auto">
+                    <div>
+                      <h4 className="font-bold text-sm text-white">{testimonial.name}</h4>
+                      <p className="mt-1 text-xs text-white/80">
+                        {testimonial.role}, {testimonial.company}
+                      </p>
+                      <p className="mt-1 text-xs text-white/70">{testimonial.projectType}</p>
+                    </div>
                     <div className="flex gap-0.5 text-white/90">
                       {[...Array(5)].map((_, i) => (
                         <svg key={i} className="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20">

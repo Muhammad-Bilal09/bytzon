@@ -1,4 +1,5 @@
 export const contactDetails = {
-  email: "contactbytzon@gmail.com",
-  phone: "+923001464412",
+  email: "contact@bytzon.com",
+  phone: "+923127289412",
+  address: "30 N Gould St, Sheridan, WY 82801, USA",
 } as const;

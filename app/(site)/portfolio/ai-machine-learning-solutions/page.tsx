@@ -9,15 +9,15 @@ import { Metadata } from 'next';
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: 'AI & Machine Learning Portfolio | Intelligent Solutions by GenSols',
+  title: 'AI & Machine Learning Portfolio | Intelligent Solutions by Bytzon',
   description: 'Explore our portfolio of cutting-edge AI and Machine Learning projects. From predictive analytics to NLP, see how we build intelligent digital products.',
-  canonical: 'https://www.gensols.org/portfolio/ai-machine-learning-solutions',
+  canonical: 'https://www.bytzon.com/portfolio/ai-machine-learning-solutions',
   keywords: [
     'AI portfolio',
     'Machine Learning projects',
     'NLP solutions',
     'Predictive analytics case studies',
-    'GenSols AI expertise',
+    'Bytzon AI expertise',
     'Custom AI applications',
   ],
 });
@@ -76,10 +76,10 @@ export default async function PortfolioPage() {
       {
         "@type": "CollectionPage",
         "name": "AI & Machine Learning Project Portfolio",
-        "description": "A collection of innovative AI and ML projects developed by GenSols Technologies.",
-        "url": "https://www.gensols.org/portfolio/ai-machine-learning-solutions",
+        "description": "A collection of innovative AI and ML projects developed by Bytzon Technologies.",
+        "url": "https://www.bytzon.com/portfolio/ai-machine-learning-solutions",
         "publisher": {
-          "@id": "https://www.gensols.org/#organization"
+          "@id": "https://www.bytzon.com/#organization"
         }
       },
       {
@@ -96,7 +96,7 @@ export default async function PortfolioPage() {
             "image": item.image,
             "keywords": item.tech,
             "author": {
-              "@id": "https://www.gensols.org/#organization"
+              "@id": "https://www.bytzon.com/#organization"
             }
           }
         }))

@@ -32,6 +32,7 @@ export async function POST(req: NextRequest) {
     }
 
     const { name, email, phone, company, message } = body;
+    const service = typeof body.service === "string" ? body.service : "";
 
     if (!name || !email || !message) {
       return NextResponse.json(
@@ -55,6 +56,7 @@ export async function POST(req: NextRequest) {
         email,
         phone: phone || "",
         company: company || "",
+        service,
         message,
         status: "new"
       },
@@ -85,6 +87,7 @@ export async function POST(req: NextRequest) {
             `Email: ${email}`,
             `Phone: ${phone || "Not provided"}`,
             `Company: ${company || "Not provided"}`,
+            `Service of interest: ${service || "Not specified"}`,
             "",
             "Message:",
             message,

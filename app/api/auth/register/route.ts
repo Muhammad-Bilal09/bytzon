@@ -14,8 +14,20 @@ export async function POST(request: NextRequest) {
   try {
     const { username, password, email } = await request.json();
 
-    if (!username || !password || !email) {
+    if (!username || typeof password !== "string" || !email) {
       return NextResponse.json({ error: 'All fields are required' }, { status: 400 });
+    }
+    if (
+      password.length < 12 ||
+      !/[a-z]/.test(password) ||
+      !/[A-Z]/.test(password) ||
+      !/\d/.test(password) ||
+      !/[^A-Za-z0-9]/.test(password)
+    ) {
+      return NextResponse.json(
+        { error: "Use at least 12 characters with uppercase, lowercase, a number, and a symbol." },
+        { status: 400 },
+      );
     }
 
     const client = await clientPromise;
@@ -30,7 +42,7 @@ export async function POST(request: NextRequest) {
 
     const newAdmin: Admin = {
       username,
-      password: await bcrypt.hash(password, 10), // Hash the password
+      password: await bcrypt.hash(password, 12),
       email,
       createdAt: new Date().toISOString(),
     };

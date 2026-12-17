@@ -9,15 +9,15 @@ import { Metadata } from 'next';
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: 'WordPress & Shopify Portfolio | E-commerce Solutions | GenSols',
-  description: 'Check out our WordPress and Shopify development projects. From custom theme development to complex e-commerce integrations, see how GenSols drives online retail growth.',
-  canonical: 'https://www.gensols.org/portfolio/wordpress-and-shopify-services',
+  title: 'WordPress & Shopify Portfolio | E-commerce Solutions | Bytzon',
+  description: 'Check out our WordPress and Shopify development projects. From custom theme development to complex e-commerce integrations, see how Bytzon drives online retail growth.',
+  canonical: 'https://www.bytzon.com/portfolio/wordpress-and-shopify-services',
   keywords: [
     'WordPress portfolio',
     'Shopify development case studies',
     'E-commerce website projects',
     'Custom CMS solutions',
-    'GenSols Shopify expertise',
+    'Bytzon Shopify expertise',
     'WooCommerce development showcase',
   ],
 });
@@ -76,10 +76,10 @@ export default async function PortfolioPage() {
       {
         "@type": "CollectionPage",
         "name": "WordPress & Shopify Project Portfolio",
-        "description": "Engaging and high-converting e-commerce solutions developed by GenSols Technologies.",
-        "url": "https://www.gensols.org/portfolio/wordpress-and-shopify-services",
+        "description": "Engaging and high-converting e-commerce solutions developed by Bytzon Technologies.",
+        "url": "https://www.bytzon.com/portfolio/wordpress-and-shopify-services",
         "publisher": {
-          "@id": "https://www.gensols.org/#organization"
+          "@id": "https://www.bytzon.com/#organization"
         }
       },
       {
@@ -96,7 +96,7 @@ export default async function PortfolioPage() {
             "image": item.image,
             "keywords": item.tech,
             "author": {
-              "@id": "https://www.gensols.org/#organization"
+              "@id": "https://www.bytzon.com/#organization"
             }
           }
         }))

@@ -1,3 +1,5 @@
+import { contactDetails } from "@/data/contact";
+
 export default function NotFound() {
   return (
     <div
@@ -86,8 +88,8 @@ export default function NotFound() {
             >
               <div style={{ textAlign: "left" }}>
                 <p style={{ fontWeight: "500" }}>Email Us</p>
-                <a href="mailto:contactbytzon@gmail.com" style={{ color: "#d1d5db" }}>
-                  contactbytzon@gmail.com
+                <a href={`mailto:${contactDetails.email}`} style={{ color: "#d1d5db" }}>
+                  {contactDetails.email}
                 </a>
               </div>
             </div>
@@ -102,8 +104,8 @@ export default function NotFound() {
             >
               <div style={{ textAlign: "left" }}>
                 <p style={{ fontWeight: "500" }}>Call Us</p>
-                <a href="tel:+923123456789" style={{ color: "#d1d5db" }}>
-                  +923001464412
+                <a href={`tel:${contactDetails.phone}`} style={{ color: "#d1d5db" }}>
+                  {contactDetails.phone}
                 </a>
               </div>
             </div>

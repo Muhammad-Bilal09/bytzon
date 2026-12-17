@@ -259,13 +259,13 @@ function Page() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Apply for Jobs - GenSols Technologies",
-    "description": "Submit your application to GenSols. Apply for open roles or send a general application to join our software development team.",
-    "url": "https://www.gensols.org/jobs",
+    "name": "Apply for Jobs - Bytzon Technologies",
+    "description": "Submit your application to Bytzon. Apply for open roles or send a general application to join our software development team.",
+    "url": "https://www.bytzon.com/jobs",
     "publisher": {
       "@type": "Organization",
-      "name": "Gensols Technologies LLC",
-      "url": "https://www.gensols.org"
+      "name": "Bytzon Technologies LLC",
+      "url": "https://www.bytzon.com"
     }
   };
 
@@ -278,7 +278,7 @@ function Page() {
             Join Our <span className="text-purple">Team</span>
           </h1>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Start your journey with GenSols Technologies LLC. We are looking for passionate individuals
+            Start your journey with Bytzon Technologies LLC. We are looking for passionate individuals
             ready to make an impact.
           </p>
         </div>

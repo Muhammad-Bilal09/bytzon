@@ -44,6 +44,14 @@ export default function Contact() {
         "telephone": contactDetails.phone,
         "email": contactDetails.email,
         "url": "https://www.bytzon.com/contact",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "30 N Gould St",
+          "addressLocality": "Sheridan",
+          "addressRegion": "WY",
+          "postalCode": "82801",
+          "addressCountry": "US"
+        },
         "parentOrganization": {
           "@id": "https://www.bytzon.com/#organization"
         }

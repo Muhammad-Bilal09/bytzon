@@ -11,8 +11,8 @@ const AboutSection = () => {
   const achievements = [
     {
       icon: CheckBadgeIcon,
-      title: "100+ Successful Projects",
-      description: "Proven track record of delivering high-impact custom software solutions and digital products across diverse industries including healthcare, finance, and e-commerce."
+      title: "Product-Focused Delivery",
+      description: "Thoughtful planning and engineering help turn product goals into practical digital experiences."
     },
     {
       icon: LightBulbIcon,
@@ -27,7 +27,7 @@ const AboutSection = () => {
     {
       icon: HeartIcon,
       title: "Client-First Approach",
-      description: "Consistently rated 5-star for our commitment to client success, satisfaction, and delivering exceptional software development services."
+      description: "We prioritize clear communication, shared expectations, and collaboration throughout each engagement."
     }
   ];
 
@@ -63,10 +63,10 @@ const AboutSection = () => {
                   propel businesses forward in an increasingly digital world through innovative technology and strategic transformation.
                 </p>
                 <p>
-                  With <span className="font-semibold text-purple">100+ successfully delivered projects</span> and a consistent track record of excellence,
-                  we&apos;ve established ourselves as trusted technology partners for startups seeking
-                  market entry, scale-ups accelerating growth, and enterprises driving digital
-                  transformation with cutting-edge software development and IT consulting services.
+                  We work with teams at different stages, from shaping an early
+                  product idea to improving established software. Each engagement
+                  starts with understanding the goals, constraints, and people
+                  who will use the solution.
                 </p>
                 <p className="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue to-purple text-center py-4">
                   We do more than write code — we engineer success, solve complex problems,

@@ -130,7 +130,7 @@ const DigitalMarketingClient = () => {
             <SerivesHeroSection
                 title="Professional Digital Marketing Services"
                 description={<>
-                    GenSols Technologies is a premier
+                    Bytzon Technologies is a premier
                     <span className="text-darkpurple font-bold mr-1"> digital marketing company </span>. We drive exponential business growth through data-driven strategies, SEO excellence, and targeted performance marketing. Our comprehensive digital solutions are engineered to increase your online visibility, engage your elite audience, and deliver measurable ROI.
                 </>}
                 buttonText="Consult Our Experts"

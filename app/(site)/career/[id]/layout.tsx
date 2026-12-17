@@ -19,27 +19,27 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
     where: { id: params.id },
   });
 
-  const canonical = `https://gensols.org/career/${params.id}`;
+  const canonical = `https://bytzon.com/career/${params.id}`;
 
   if (!job) {
     return buildMetadata({
-      title: 'Job not found | GenSols Careers',
+      title: 'Job not found | Bytzon Careers',
       description: 'The requested job posting could not be found.',
       canonical,
-      keywords: ['GenSols careers', 'software jobs', 'IT jobs'],
-      openGraphTitle: 'GenSols Careers',
-      openGraphDescription: 'Explore open job positions at GenSols.',
+      keywords: ['Bytzon careers', 'software jobs', 'IT jobs'],
+      openGraphTitle: 'Bytzon Careers',
+      openGraphDescription: 'Explore open job positions at Bytzon.',
     });
   }
 
   return buildMetadata({
-    title: `${job.title} | GenSols Careers`,
+    title: `${job.title} | Bytzon Careers`,
     description: toExcerpt(job.description),
-    canonical: `https://gensols.org/career/${job.id}`,
-    keywords: ['GenSols careers', job.title, ...job.tags],
-    openGraphTitle: `${job.title} | Careers at GenSols`,
+    canonical: `https://bytzon.com/career/${job.id}`,
+    keywords: ['Bytzon careers', job.title, ...job.tags],
+    openGraphTitle: `${job.title} | Careers at Bytzon`,
     openGraphDescription: toExcerpt(job.description),
-    twitterTitle: `${job.title} | GenSols Careers`,
+    twitterTitle: `${job.title} | Bytzon Careers`,
     twitterDescription: toExcerpt(job.description),
   });
 }

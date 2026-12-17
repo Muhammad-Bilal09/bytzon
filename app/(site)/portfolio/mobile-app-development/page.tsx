@@ -9,9 +9,9 @@ import { Metadata } from 'next';
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Mobile App Development Portfolio | iOS & Android Projects | GenSols',
-  description: 'Explore our mobile app development case studies. From cross-platform Flutter apps to native iOS/Android solutions, see how GenSols builds world-class mobile experiences.',
-  canonical: 'https://www.gensols.org/portfolio/mobile-app-development',
+  title: 'Mobile App Development Portfolio | iOS & Android Projects | Bytzon',
+  description: 'Explore our mobile app development case studies. From cross-platform Flutter apps to native iOS/Android solutions, see how Bytzon builds world-class mobile experiences.',
+  canonical: 'https://www.bytzon.com/portfolio/mobile-app-development',
   keywords: [
     'Mobile app portfolio',
     'iOS development projects',
@@ -76,10 +76,10 @@ export default async function PortfolioPage() {
       {
         "@type": "CollectionPage",
         "name": "Mobile App Development Project Portfolio",
-        "description": "High-performance iOS and Android mobile applications developed by GenSols Technologies.",
-        "url": "https://www.gensols.org/portfolio/mobile-app-development",
+        "description": "High-performance iOS and Android mobile applications developed by Bytzon Technologies.",
+        "url": "https://www.bytzon.com/portfolio/mobile-app-development",
         "publisher": {
-          "@id": "https://www.gensols.org/#organization"
+          "@id": "https://www.bytzon.com/#organization"
         }
       },
       {
@@ -96,7 +96,7 @@ export default async function PortfolioPage() {
             "image": item.image,
             "keywords": item.tech,
             "author": {
-              "@id": "https://www.gensols.org/#organization"
+              "@id": "https://www.bytzon.com/#organization"
             }
           }
         }))

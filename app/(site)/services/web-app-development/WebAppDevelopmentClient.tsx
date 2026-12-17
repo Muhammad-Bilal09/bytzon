@@ -35,7 +35,7 @@ const WebAppDevelopmentClient = () => {
 
             <SerivesHeroSection
                 title="Custom Web Application Development Services"
-                description="GenSols Technologies is a premier custom web development company. We engineer scalable, high-performance web applications that transform your business identity and deliver exceptional user experiences through cutting-edge full-stack development."
+                description="Bytzon Technologies is a premier custom web development company. We engineer scalable, high-performance web applications that transform your business identity and deliver exceptional user experiences through cutting-edge full-stack development."
                 buttonText="Start Your Project"
                 buttonLink="/contact" heroImage={serviceHeroImage} staticImages={[]}
             />

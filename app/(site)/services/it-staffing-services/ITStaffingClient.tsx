@@ -103,7 +103,7 @@ const ITStaffingClient = () => {
             <SerivesHeroSection
                 title="Expert IT Staffing Solutions & Recruitment"
                 description={<>
-                    GenSols Technologies is a premier
+                    Bytzon Technologies is a premier
                     <span className="text-darkpurple font-bold mr-1"> IT staffing company </span>. we connect modern businesses with top-tier technology talent to drive innovation and growth. Our comprehensive IT recruitment solutions provide access to pre-vetted, elite professionals who can transform your software development initiatives and propel your business forward.
                 </>}
                 buttonText="Hire Top Talent"

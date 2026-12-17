@@ -1,5 +1,4 @@
 import AboutHero from '@/app/components/AboutPage/Hero';
-import Stats from '@/app/components/AboutPage/Stats';
 import Mission from '@/app/components/AboutPage/Mission';
 import CareersContactSection from '@/app/components/AboutPage/JoinTeam';
 import AboutSection from '@/app/components/AboutPage/AboutSection';
@@ -47,7 +46,6 @@ export default function About() {
     <main>
       <JsonLd data={jsonLd} />
       <AboutHero />
-      <Stats />
       <AboutSection />
       <Mission />
       <CareersContactSection />

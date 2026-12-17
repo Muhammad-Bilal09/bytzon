@@ -17,7 +17,6 @@ const products: ProductType[] = [
       { name: "Home", href: "/" },
       { name: "About Us", href: "/about" },
       { name: "Contact", href: "/contact" },
-      { name: "Blog", href: "/blog" },
     ],
   },
   {
@@ -144,9 +143,9 @@ const Footer = () => {
                     {contactDetails.phone}
                   </a>
                 </p>
-                {/* <p>
-                  <strong>Address:</strong> 30 N Gould St 39672 Sheridan, WY, 82801, USA
-                </p> */}
+                <p>
+                  <strong>Address:</strong> {contactDetails.address}
+                </p>
               </div>
             </div>
           </div>

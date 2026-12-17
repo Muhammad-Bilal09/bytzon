@@ -64,7 +64,7 @@ const MobileAppDevelopmentClient = () => {
             <SerivesHeroSection
                 title="Mobile App Development Services"
                 description={<>
-                    GenSols Technologies is a premier
+                    Bytzon Technologies is a premier
                     <span className="text-darkpurple font-bold mr-1"> mobile app development company </span>. We specialize in engineering innovative, high-performance mobile applications for iOS and Android. From cross-platform solutions to blockchain-backed DApps, our expert developers turn your vision into impactful digital products that drive growth.
                 </>}
                 buttonText="Consult Our Team"

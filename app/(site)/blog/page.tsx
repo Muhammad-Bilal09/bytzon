@@ -19,7 +19,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildMetadata({
   title: "Tech Blog | Insights on Software & AI | Bytzon",
   description: "Explore expert insights from Bytzon on software development, AI innovation, product engineering, and startup growth. Stay ahead with the latest technical trends.",
-  canonical: "https://www.gensols.org/blog",
+  canonical: "https://www.bytzon.com/blog",
   keywords: [
     "Bytzon tech blog",
     "Software engineering insights",
@@ -182,16 +182,16 @@ export default async function ArticlesPage() {
     "@context": "https://schema.org",
     "@type": "Blog",
     "name": "Bytzon Tech Blog",
-    "url": "https://www.gensols.org/blog",
+    "url": "https://www.bytzon.com/blog",
     "description": "Insights on Software, AI & Startups",
     "publisher": {
       "@type": "Organization",
-      "@id": "https://www.gensols.org/#organization"
+      "@id": "https://www.bytzon.com/#organization"
     },
     "blogPost": articles.map(article => ({
       "@type": "BlogPosting",
       "headline": article.heading,
-      "url": `https://www.gensols.org/blog/${(article as any).slug || article.id}`,
+      "url": `https://www.bytzon.com/blog/${(article as any).slug || article.id}`,
       "datePublished": article.createdAt.toISOString(),
       "image": article.imgSrc
     }))

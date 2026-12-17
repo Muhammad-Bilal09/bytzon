@@ -17,7 +17,7 @@ const Aboutdata: DataType[] = [
     heading: "About us",
     imgSrc: "/images/aboutus/imgOne.svg",
     paragraph:
-      "GenSols Technologies LLC is a leading software development company specializing in innovative digital solutions. We transform ideas into powerful applications that drive business growth and enhance user experiences.",
+      "Bytzon Technologies LLC is a leading software development company specializing in innovative digital solutions. We transform ideas into powerful applications that drive business growth and enhance user experiences.",
     link: "Learn more",
     href: "/about",
   },
@@ -118,7 +118,7 @@ const Aboutus = () => {
               <div className="flex justify-center mb-5">
                 <Image
                   src={item.imgSrc}
-                  alt="About GenSols Technologies - Our Expertise"
+                  alt="About Bytzon Technologies - Our Expertise"
                   width={100}
                   height={100}
                 />

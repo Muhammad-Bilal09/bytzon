@@ -2,12 +2,14 @@
 import { useState } from 'react';
 import { EnvelopeIcon, PhoneIcon, MapPinIcon } from '@heroicons/react/24/outline';
 import { contactDetails } from '@/data/contact';
+import { services } from '@/data/services';
 
 interface ContactFormData {
   name: string;
   email: string;
   phone: string;
   company: string;
+  service: string;
   message: string;
 }
 
@@ -17,6 +19,7 @@ const ContactForm = () => {
     email: '',
     phone: '',
     company: '',
+    service: '',
     message: ''
   });
 
@@ -25,7 +28,7 @@ const ContactForm = () => {
   const [error, setError] = useState<string | null>(null);
   const [notificationNote, setNotificationNote] = useState<string | null>(null);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({
       ...prev,
@@ -66,6 +69,7 @@ const ContactForm = () => {
         email: '',
         phone: '',
         company: '',
+        service: '',
         message: ''
       });
 
@@ -97,7 +101,7 @@ const ContactForm = () => {
     {
       icon: MapPinIcon,
       title: "Address",
-      value: "30 N Gould St 39672 Sheridan, WY, 82801, USA",
+      value: contactDetails.address,
       href: "#"
     }
   ];
@@ -124,7 +128,7 @@ const ContactForm = () => {
                   </div>
                   <div className="min-w-0 flex-1">
                     <h4 className='text-sm font-bold text-gray-900'>{info.title}</h4>
-                    <p className='text-xs text-gray-500 group-hover:text-purple transition-colors truncate'>{info.value}</p>
+                    <p className='break-words text-xs text-gray-500 group-hover:text-purple transition-colors'>{info.value}</p>
                   </div>
                 </a>
               );
@@ -134,9 +138,7 @@ const ContactForm = () => {
           <div className='pt-6 border-t border-gray-100'>
             <h4 className='text-sm font-bold text-gray-900 mb-3'>Business Hours</h4>
             <div className='space-y-1.5 text-xs text-gray-500 leading-relaxed'>
-              <p>Monday - Friday: 9:00 AM - 6:00 PM</p>
-              <p>Saturday: 10:00 AM - 4:00 PM</p>
-              <p>Sunday: Closed</p>
+              <p>Monday - Friday: 9:00 AM - 6:00 PM PKT</p>
             </div>
           </div>
         </div>
@@ -200,7 +202,7 @@ const ContactForm = () => {
                       value={formData.phone}
                       onChange={handleChange}
                       className='w-full px-4 py-3 rounded-xl border border-gray-250 focus:outline-none focus:border-purple focus:ring-2 focus:ring-purple-100 transition-all text-sm'
-                      placeholder="+1 (555) 123-4567"
+                      placeholder="+92 312 7289412"
                     />
                   </div>
                   <div>
@@ -215,6 +217,22 @@ const ContactForm = () => {
                       placeholder="Your Company"
                     />
                   </div>
+                </div>
+
+                <div>
+                  <label htmlFor="service" className='block text-xs font-bold text-gray-700 uppercase tracking-wider mb-2'>Service of Interest</label>
+                  <select
+                    id="service"
+                    name="service"
+                    value={formData.service}
+                    onChange={handleChange}
+                    className='w-full px-4 py-3 rounded-xl border border-gray-250 bg-white focus:outline-none focus:border-purple focus:ring-2 focus:ring-purple-100 transition-all text-sm'
+                  >
+                    <option value="">Select a service (optional)</option>
+                    {services.map((service) => (
+                      <option key={service.slug} value={service.name}>{service.name}</option>
+                    ))}
+                  </select>
                 </div>
 
                 <div>

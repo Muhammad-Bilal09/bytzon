@@ -27,7 +27,7 @@ export async function POST(req: NextRequest) {
     const uploadResult = await cloudinary.uploader.upload(
       `data:${file.type};base64,${base64}`,
       {
-        folder: "gensols/articles",
+        folder: "Bytzon/articles",
         resource_type: "image",
       }
     );

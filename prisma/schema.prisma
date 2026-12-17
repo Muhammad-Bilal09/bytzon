@@ -111,6 +111,7 @@ model Contact {
   email     String
   phone     String?
   company   String?
+  service   String?
   message   String
   status    String   @default("new") 
   createdAt DateTime @default(now())

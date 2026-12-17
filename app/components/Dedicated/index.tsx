@@ -90,26 +90,6 @@ const Dedicated = () => {
                             I have always believed that the strongest solutions come from the strongest teams. Proud of every mind at Bytzon who turns coffee into brilliant code and ideas into reality. As CEO, my job is to provide the canvas, but our developers and engineers paint the masterpiece. We empower talent to be pioneers.
                         </p>
 
-                        {/* Enhanced Stats Section */}
-                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8 max-w-xl mx-auto lg:mx-0">
-                            <div className="text-center bg-white border border-gray-150 p-4 rounded-2xl hover:shadow-lg transition-shadow duration-300">
-                                <div className="text-2xl lg:text-3xl font-extrabold text-blue mb-1">100+</div>
-                                <div className="text-xs text-gray-500 font-semibold uppercase tracking-wider">Projects</div>
-                            </div>
-                            <div className="text-center bg-white border border-gray-150 p-4 rounded-2xl hover:shadow-lg transition-shadow duration-300">
-                                <div className="text-2xl lg:text-3xl font-extrabold text-purple mb-1">45+</div>
-                                <div className="text-xs text-gray-500 font-semibold uppercase tracking-wider">Clients</div>
-                            </div>
-                            <div className="text-center bg-white border border-gray-150 p-4 rounded-2xl hover:shadow-lg transition-shadow duration-300">
-                                <div className="text-2xl lg:text-3xl font-extrabold text-blue mb-1">98%</div>
-                                <div className="text-xs text-gray-500 font-semibold uppercase tracking-wider">Success</div>
-                            </div>
-                            <div className="text-center bg-white border border-gray-150 p-4 rounded-2xl hover:shadow-lg transition-shadow duration-300">
-                                <div className="text-2xl lg:text-3xl font-extrabold text-purple mb-1">4.7★</div>
-                                <div className="text-xs text-gray-500 font-semibold uppercase tracking-wider">Rating</div>
-                            </div>
-                        </div>
-
                         {/* CEO Signature */}
                         <div className="border-t border-gray-100 pt-6 mt-8 mb-8 flex flex-col sm:flex-row items-center justify-between gap-4">
                             <div className="text-center lg:text-left">

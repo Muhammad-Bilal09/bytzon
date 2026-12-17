@@ -69,7 +69,7 @@ const GameDevelopmentClient = () => {
             <SerivesHeroSection
                 title="Professional Game Development Company"
                 description={<>
-                    GenSols Technologies is a premier
+                    Bytzon Technologies is a premier
                     <span className="text-darkpurple font-bold mr-1"> game development company </span>. We bring your gaming visions to life with cutting-edge technology and creative excellence. Our elite team of developers, designers, and artists specialized in creating immersive gaming experiences across mobile, PC, and consoles.
                 </>}
                 buttonText="Consult Our Studio"

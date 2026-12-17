@@ -2,10 +2,14 @@ import type { Metadata } from 'next';
 import { buildMetadata } from '@/lib/seo';
 import DigitalMarketingClient from './DigitalMarketingClient';
 import JsonLd from '@/components/JsonLd';
+import GrowthServiceContent from '@/app/components/ServicesPage/GrowthServiceContent';
+import { services } from '@/data/services';
+
+const digitalMarketing = services.find((service) => service.slug === 'digital-marketing');
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Digital Marketing Services',
-  description: 'Boost your online presence with Bytzon digital marketing services. SEO, paid media, and growth strategies designed around measurable business goals.',
+  title: 'Digital Marketing Services | SEO, Paid Media & Growth | Bytzon',
+  description: 'Coordinate SEO, paid media, social, and content with a measurable digital marketing plan from Bytzon.',
   canonical: 'https://www.bytzon.com/services/digital-marketing',
   keywords: [
     'Digital marketing services',
@@ -39,6 +43,12 @@ export default function DigitalMarketingPage() {
     <>
       <JsonLd data={jsonLd} />
       <DigitalMarketingClient />
+      {digitalMarketing?.growthDetails && (
+        <GrowthServiceContent
+          serviceName={digitalMarketing.name}
+          details={digitalMarketing.growthDetails}
+        />
+      )}
     </>
   );
 }

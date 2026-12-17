@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import JsonLd from "@/components/JsonLd";
 import { services } from "@/data/services";
 import { prisma } from "@/lib/prisma";
+import GrowthServiceContent from "@/app/components/ServicesPage/GrowthServiceContent";
 
 type ServicePageProps = {
   params: { slug: string };
@@ -52,7 +53,10 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
   const savedService = await prisma.service.findUnique({
     where: { slug: params.slug },
   });
-  const title = savedService?.title ?? service.name;
+  const title = service.name;
+  const formattedTitle = title.replace(/\b(seo|aso|oem|dsp)\b/gi, (acronym) =>
+    acronym.toUpperCase(),
+  );
   const summary = savedService?.summary ?? service.summary;
   const description = savedService?.description ?? service.description;
 
@@ -73,7 +77,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
           areaServed: "Worldwide",
         }}
       />
-      <section className="bg-gradient-to-br from-slate-950 via-slate-900 to-purple-950 px-4 py-16 text-white sm:px-6 sm:py-24 lg:px-8">
+      <section className="bg-gradient-to-br from-slate-950 via-slate-900 to-purple-950 px-4 py-12 text-white sm:px-6 sm:py-16 lg:px-8">
         <div className="mx-auto max-w-5xl">
           <Link
             href="/services"
@@ -101,7 +105,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
       <section className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[1.3fr_0.7fr] lg:px-8">
         <div>
           <h2 className="text-3xl font-bold text-gray-950">
-            A clear plan for {title.toLowerCase()}
+            A clear plan for {formattedTitle}
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-gray-600">
             {description}
@@ -118,6 +122,12 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
           </Link>
         </aside>
       </section>
+      {service.growthDetails && (
+        <GrowthServiceContent
+          serviceName={formattedTitle}
+          details={service.growthDetails}
+        />
+      )}
     </main>
   );
 }

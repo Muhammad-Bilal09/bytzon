@@ -2,17 +2,17 @@ import type { Metadata } from 'next';
 import { buildMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Blockchain Development Services | GenSols',
+  title: 'Blockchain Development Services | Bytzon',
   description:
-    'GenSols provides blockchain development services including smart contracts, dApps, tokenization, and secure decentralized solutions.',
-  canonical: 'https://gensols.org/services/blockchain-development',
-  keywords: ['blockchain development', 'smart contracts', 'dApp development', 'tokenization', 'GenSols'],
+    'Bytzon provides blockchain development services including smart contracts, dApps, tokenization, and secure decentralized solutions.',
+  canonical: 'https://bytzon.com/services/blockchain-development',
+  keywords: ['blockchain development', 'smart contracts', 'dApp development', 'tokenization', 'Bytzon'],
   openGraphTitle: 'Blockchain Development Services',
   openGraphDescription:
-    'Build secure decentralized applications and smart contracts with GenSols.',
-  twitterTitle: 'Blockchain Development | GenSols',
+    'Build secure decentralized applications and smart contracts with Bytzon.',
+  twitterTitle: 'Blockchain Development | Bytzon',
   twitterDescription:
-    'Smart contracts, dApps, and blockchain solutions built by GenSols.',
+    'Smart contracts, dApps, and blockchain solutions built by Bytzon.',
 });
 
 export default function Layout({

@@ -76,7 +76,7 @@ const AiServicesClient = () => {
             <SerivesHeroSection
                 title="Enterprise AI & Machine Learning Solutions"
                 description={<>
-                    GenSols Technologies is a premier
+                    Bytzon Technologies is a premier
                     <span className="text-darkpurple font-bold mr-1"> AI development company </span>. We specialize in engineering intelligent, custom AI and machine learning solutions that transform businesses. From predictive analytics to NLP and automated process optimization, our elite AI engineers deliver high-impact results for scaling organizations.
                 </>}
                 buttonText="Consult Our AI Experts"

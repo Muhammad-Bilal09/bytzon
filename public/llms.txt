@@ -1,10 +1,10 @@
-# llms.txt for GenSols Technologies LLC
+# llms.txt for Bytzon Technologies LLC
 
-This file provides information for Large Language Models (LLMs) about the content, structure, and policies of the GenSols Technologies LLC website.
+This file provides information for Large Language Models (LLMs) about the content, structure, and policies of the Bytzon Technologies LLC website.
 
 ## Website Description
 
-GenSols Technologies LLC is a leading software development company offering innovative solutions in web application development, mobile app development, AI and machine learning, blockchain development, digital marketing, game development, IT staffing, SaaS products, and WordPress/Shopify services. Our mission is to provide custom software solutions to accelerate business growth for startups and enterprises.
+Bytzon Technologies LLC is a leading software development company offering innovative solutions in web application development, mobile app development, AI and machine learning, blockchain development, digital marketing, game development, IT staffing, SaaS products, and WordPress/Shopify services. Our mission is to provide custom software solutions to accelerate business growth for startups and enterprises.
 
 ## Content Usage Policy
 
@@ -24,6 +24,6 @@ GenSols Technologies LLC is a leading software development company offering inno
 
 ## Contact Information
 
-For questions about this llms.txt file or content usage, contact: info@gensols.org
+For questions about this llms.txt file or content usage, contact: info@bytzon.com
 
 Last updated: November 20, 2025

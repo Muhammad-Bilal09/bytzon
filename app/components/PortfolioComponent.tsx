@@ -6,19 +6,12 @@ import Image from "next/image";
 
 export default function PortfolioComponent({
   items,
-  showStats = true,
+  showStats = false,
   showHeader = true,
   headerTitle = "Crafting Digital Excellence",
   headerDescription = "Our portfolio showcases transforming ideas into high-performance digital solutions including custom web applications, mobile app development, and enterprise software. Each project represents our commitment to quality, innovation, and client success.",
   portfolioSectionTitle = "Some of our Projects",
-  statsData = [
-    { number: "100+", label: "Total Projects" },
-    { number: "100+", label: "Featured Projects" },
-    { number: "98%", label: "Success Rate" },
-    { number: "5★", label: "Average Rating" },
-    { number: "24/7", label: "Support" },
-    { number: "100%", label: "Satisfaction" },
-  ],
+  statsData = [],
   loading = false,
 }: PortfolioComponentProps) {
   const [activeSlide, setActiveSlide] = useState(0);
@@ -302,10 +295,10 @@ export default function PortfolioComponent({
               </div>
             ) : (
               <div className="text-center py-12">
-                <p className="text-grey text-lg">No featured projects found.</p>
+                <p className="text-grey text-lg">Project case studies are being prepared.</p>
                 <Link href="/contact">
                   <button className="mt-4 bg-gradient-to-r from-purple to-darkpurple text-white px-6 py-3 rounded-lg font-semibold hover:shadow-xl transition-all duration-300 hover:scale-105">
-                    Be Our First Featured Project!
+                    Discuss a project
                   </button>
                 </Link>
               </div>

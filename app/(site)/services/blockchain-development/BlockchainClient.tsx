@@ -69,7 +69,7 @@ const BlockchainClient = () => {
             <SerivesHeroSection
                 title="Blockchain Development Company"
                 description={<>
-                    GenSols Technologies is a leading
+                    Bytzon Technologies is a leading
                     <span className="text-darkpurple font-bold mr-1"> blockchain development firm </span>. We are at the forefront of Web3 innovation, transforming businesses with secured decentralized solutions. We specialize in building enterprise blockchain applications, smart contracts, and DApps that drive efficiency and transparency.
                 </>}
                 buttonText="Consult Our Experts"

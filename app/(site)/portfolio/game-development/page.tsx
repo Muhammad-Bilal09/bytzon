@@ -9,15 +9,15 @@ import { Metadata } from 'next';
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Game Development Portfolio | Engaging Mobile & Web Games | GenSols',
-  description: 'Dive into our game development projects. See how GenSols creates immersive, high-quality mobile and web games with creative design and advanced mechanics.',
-  canonical: 'https://www.gensols.org/portfolio/game-development',
+  title: 'Game Development Portfolio | Engaging Mobile & Web Games | Bytzon',
+  description: 'Dive into our game development projects. See how Bytzon creates immersive, high-quality mobile and web games with creative design and advanced mechanics.',
+  canonical: 'https://www.bytzon.com/portfolio/game-development',
   keywords: [
     'Game development portfolio',
     'Mobile game projects',
     'Web game case studies',
     'Interactive 3D development',
-    'GenSols gaming expertise',
+    'Bytzon gaming expertise',
     'Unity game development',
   ],
 });
@@ -76,10 +76,10 @@ export default async function PortfolioPage() {
       {
         "@type": "CollectionPage",
         "name": "Game Development Project Portfolio",
-        "description": "Immersive and high-quality gaming solutions developed by GenSols Technologies.",
-        "url": "https://www.gensols.org/portfolio/game-development",
+        "description": "Immersive and high-quality gaming solutions developed by Bytzon Technologies.",
+        "url": "https://www.bytzon.com/portfolio/game-development",
         "publisher": {
-          "@id": "https://www.gensols.org/#organization"
+          "@id": "https://www.bytzon.com/#organization"
         }
       },
       {
@@ -96,7 +96,7 @@ export default async function PortfolioPage() {
             "image": item.image,
             "keywords": item.tech,
             "author": {
-              "@id": "https://www.gensols.org/#organization"
+              "@id": "https://www.bytzon.com/#organization"
             }
           }
         }))

@@ -57,7 +57,7 @@ export async function POST(request: NextRequest) {
       cloudinary.uploader.upload(
         dataUri,
         {
-          folder: "gensols/resumes",
+          folder: "Bytzon/resumes",
           resource_type: "raw", // Use "raw" for documents to prevent conversion
           use_filename: true,
           unique_filename: true,
